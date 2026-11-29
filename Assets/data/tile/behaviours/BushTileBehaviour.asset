@@ -16,6 +16,7 @@ MonoBehaviour:
   indexOfWoodTile: 9
   indexOfAshTile: 23
   indexOfDirtTile: 4
+  idOfEmptyTile: 0
   spreadChanceEachRandomTick: 0.15
   ashConsumptionChanceOnSpread: 0.5
   woodChance: 0.25

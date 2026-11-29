@@ -46,10 +46,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 31c26badb06d274449d70d3108a85349, type: 2}
   - {fileID: 11400000, guid: cf63856972361c54eb5b310c5a99ceeb, type: 2}
   - {fileID: 11400000, guid: ae5b9cba3140c0d4cbb8f1981260eedc, type: 2}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: b68959849d646d24688b3246d63c4628, type: 2}
+  - {fileID: 11400000, guid: a86642ebf857ee149b2ded48d82d88e0, type: 2}
+  - {fileID: 11400000, guid: 55f87c9c07a2c8b4c92dbb8d117dd7a1, type: 2}
+  - {fileID: 11400000, guid: e806dcbf7e69ff84195c8a87bf6ac5f5, type: 2}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
@@ -272,7 +272,7 @@ MonoBehaviour:
   backgroundEmptyID: 32
   foregroundEmptyID: 0
   <placeablesStartID>k__BackingField: 1
-  <placeablesEndID>k__BackingField: 32
+  <placeablesEndID>k__BackingField: 36
   tileNames:
   - key: 1
     value: GRAY BRICKS
@@ -340,6 +340,14 @@ MonoBehaviour:
     value: CERAMIC DARK 4
   - key: 32
     value: WATER
+  - key: 33
+    value: MAGMA
+  - key: 34
+    value: GRASS BALE
+  - key: 35
+    value: GRASS
+  - key: 36
+    value: STRAW
   tileBehaviours:
   - key: 4
     value: {fileID: 11400000, guid: ad0d0bfab0e18dc4bb57fb4f48ca8117, type: 2}
@@ -349,5 +357,7 @@ MonoBehaviour:
     value: {fileID: 11400000, guid: 6282a06011e728140969a7ed71a2d626, type: 2}
   - key: 14
     value: {fileID: 11400000, guid: 6e747568802e2d644abe17bfb2f40e47, type: 2}
+  - key: 34
+    value: {fileID: 11400000, guid: d858b471fd285c541b404d65604bb643, type: 2}
   foregroundExclusiveTiles: 0800000016000000i
   backgroundExclusiveTiles: 20000000i

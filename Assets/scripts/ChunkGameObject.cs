@@ -4,6 +4,7 @@ using static System.Linq.Enumerable;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEditor;
+using Unity.VisualScripting;
 
 public class ChunkGameObject : MonoBehaviour
 {
@@ -16,6 +17,8 @@ public class ChunkGameObject : MonoBehaviour
 
     bool dirty = false;
     bool modified = false;
+
+    public bool canPerformBehaviours = true;
 
     ChunkManager chunkManager;
 

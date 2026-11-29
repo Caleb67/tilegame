@@ -33,6 +33,10 @@ MonoBehaviour:
     name: Ash
   - sizeUnits: 2
     name: Ceramic
+  - sizeUnits: 1
+    name: Grass
+  - sizeUnits: 1
+    name: Straw
   tileItemContents:
   - key: 1
     value:
@@ -190,3 +194,25 @@ MonoBehaviour:
   - key: 32
     value:
       items: []
+  - key: 33
+    value:
+      items:
+      - id: 8
+        count: 2
+      - id: 0
+        count: 1
+  - key: 34
+    value:
+      items:
+      - id: 10
+        count: 4
+  - key: 35
+    value:
+      items:
+      - id: 10
+        count: 2
+  - key: 36
+    value:
+      items:
+      - id: 11
+        count: 2

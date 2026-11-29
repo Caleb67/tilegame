@@ -108,6 +108,6 @@ public class ChunkManager : MonoBehaviour {
         var next = chunks.OrderBy(c => this.random.NextDouble())
             .FirstOrDefault();
 
-        if (next != null) next.RandomlyTick();
+        if (next != null && next.canPerformBehaviours) next.RandomlyTick();
     }
 }

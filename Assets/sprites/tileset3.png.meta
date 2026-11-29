@@ -299,7 +299,7 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -308,6 +308,72 @@ TextureImporter:
       bones: []
       spriteID: 275a26647da8f05498c187d3b7f3b57e
       internalID: 1492150219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tileset3_9
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 16
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cea5852935a57a408551acdfdaf8edc
+      internalID: -474262512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tileset3_10
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91e149e39ee009b41af2bab625e74fd1
+      internalID: -1460605397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tileset3_11
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 0
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd6ccfb4e634d43439d7e53dc43e1379
+      internalID: 511955668
       vertices: []
       indices: 
       edges: []
@@ -330,6 +396,8 @@ TextureImporter:
     nameFileIdTable:
       tileset3_0: -3107431323046153443
       tileset3_1: -65899316
+      tileset3_10: -1460605397
+      tileset3_11: 511955668
       tileset3_2: 1024419730
       tileset3_3: 1009801735
       tileset3_4: -1381443269
@@ -337,6 +405,7 @@ TextureImporter:
       tileset3_6: -1489603287
       tileset3_7: -2020636229
       tileset3_8: 1492150219
+      tileset3_9: -474262512
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

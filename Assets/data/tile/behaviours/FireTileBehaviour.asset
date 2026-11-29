@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76da46fce305e6e4689695633469eb2d, type: 3}
   m_Name: FireTileBehaviour
   m_EditorClassIdentifier: Assembly-CSharp::FireTileBehaviour
+  idOfMagmaTile: 33
   idOfEmptyTile: 0
   idOfFireTile: 22
   fireTickDelay: 1

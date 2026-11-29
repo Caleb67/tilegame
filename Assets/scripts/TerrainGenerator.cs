@@ -107,6 +107,8 @@ public class TerrainGenerator : MonoBehaviour
 
     int seed;
 
+    int chunkLoadBufferRadius;
+
     bool shouldSave = false;
     public void SetShouldSave() {
         this.shouldSave = true;
@@ -120,6 +122,7 @@ public class TerrainGenerator : MonoBehaviour
         this.offsetY = (float) random.NextDouble() * 10_000f;
         this.varianceOffsetX = (float) random.NextDouble() * 10_000f;
         this.varianceOffsetY = (float) random.NextDouble() * 10_000f;
+        this.chunkLoadBufferRadius = this.chunkLoadRadius + 1;
     }
 
     
@@ -128,18 +131,28 @@ public class TerrainGenerator : MonoBehaviour
         Tick();
     }
 
+    void LoadPosition(Vector3Int pos){
+        if (!this.loadedChunks.ContainsKey(pos)) {
+            this.loadedChunks[pos] = LoadOrGenerate(pos);
+        }
+        if (this.loadedChunks[pos].IsModified() && this.shouldSave) {
+            WriteToFile(this.loadedChunks[pos], pos);
+        }
+        this.loadedChunks[pos].MarkClean();
+    }
+
     public void Tick() {
         var curChunkPos = this.chunkManager.WorldToCell(this.transform.position);
         var positionsToLoad = GetPositionsToLoad(curChunkPos);
+        var positionsToBuffer = GetPositionsToBuffer(curChunkPos)
+                .Except(positionsToLoad);
         foreach (var pos in positionsToLoad) {
-            if (!this.loadedChunks.ContainsKey(pos)) {
-                this.loadedChunks[pos] = LoadOrGenerate(pos);
-            }
-            if (this.loadedChunks[pos].IsModified() && this.shouldSave) {
-                WriteToFile(this.loadedChunks[pos], pos);
-                
-            }
-            this.loadedChunks[pos].MarkClean();
+            LoadPosition(pos);
+            this.loadedChunks[pos].canPerformBehaviours = true;
+        }
+        foreach (var pos in positionsToBuffer) {
+            LoadPosition(pos);
+            this.loadedChunks[pos].canPerformBehaviours = false;
         }
         this.shouldSave = false;
     }
@@ -168,6 +181,23 @@ public class TerrainGenerator : MonoBehaviour
         var topRight = new Vector3Int(
             center.x + this.chunkLoadRadius,
             center.y + this.chunkLoadRadius
+        );
+        
+        var all = from x in Range(bottomLeft.x, topRight.x - bottomLeft.x)
+                from y in Range(bottomLeft.y, topRight.y - bottomLeft.y)
+                select new Vector3Int(x, y);
+        return all.ToArray();
+    }
+
+    Vector3Int[] GetPositionsToBuffer(Vector3Int center)
+    {
+        var bottomLeft = new Vector3Int(
+            center.x - this.chunkLoadBufferRadius,
+            center.y - this.chunkLoadBufferRadius
+        );
+        var topRight = new Vector3Int(
+            center.x + this.chunkLoadBufferRadius,
+            center.y + this.chunkLoadBufferRadius
         );
         
         var all = from x in Range(bottomLeft.x, topRight.x - bottomLeft.x)

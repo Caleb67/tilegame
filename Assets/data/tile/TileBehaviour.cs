@@ -17,6 +17,7 @@ public class TileBehaviour : ScriptableObject
 
     public static void PerformOnPlace(TileLocation location, byte tileToPut, ChunkManager chunkManager) {
         var tileInfo = GlobalTileInfo.s_instance;
+        if (!location.chunk.canPerformBehaviours) return;
         if (tileInfo.tileBehaviours.ContainsKey(tileToPut)) {
             tileInfo.tileBehaviours[tileToPut].OnPlaced(
                 location,
@@ -26,6 +27,7 @@ public class TileBehaviour : ScriptableObject
     }
     public static void PerformOnDestroy(TileLocation location, byte tileToDestroy, ChunkManager chunkManager) {
         var tileInfo = GlobalTileInfo.s_instance;
+        if (!location.chunk.canPerformBehaviours) return;
         if (tileInfo.tileBehaviours.ContainsKey(tileToDestroy)) {
             tileInfo.tileBehaviours[tileToDestroy].OnDestroyed(
                 location,
@@ -36,6 +38,7 @@ public class TileBehaviour : ScriptableObject
     public static void PerformOnRandomlyTick(TileLocation location, byte tileToTick, ChunkManager chunkManager)
     {
         var tileInfo = GlobalTileInfo.s_instance;
+        if (!location.chunk.canPerformBehaviours) return;
         if (tileInfo.tileBehaviours.ContainsKey(tileToTick)) {
             tileInfo.tileBehaviours[tileToTick].OnRandomlyTick(
                 location,
@@ -58,11 +61,13 @@ public class TileBehaviour : ScriptableObject
                 out var neighbourLocation
             );
             if (!success) continue;
+
             success = neighbourLocation.TryResolve(
                 out byte neighbourTile
             );
             if (!success) continue;
-
+            if (!location.chunk.canPerformBehaviours) continue;
+            
             if (tileInfo.tileBehaviours.ContainsKey(neighbourTile)) {
                 tileInfo.tileBehaviours[neighbourTile].OnUpdated(
                     neighbourLocation,
