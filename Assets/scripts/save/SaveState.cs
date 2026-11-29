@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class SaveState : MonoBehaviour {
@@ -12,6 +13,7 @@ public class SaveState : MonoBehaviour {
         this.terrainGenerator.SetShouldSave();
         this.playerData.inventory.Save();
         SaveMetadata();
+        this.terrainGenerator.Tick();
     }
 
     public void Start() {
@@ -20,9 +22,13 @@ public class SaveState : MonoBehaviour {
     }
 
     void OnApplicationQuit() {
-        FindObjectOfType<ChunkManager>().CleanTickers();
+        ChunkManager.s_instance.CleanTickers();
+        #if UNITY_EDITOR
         if (this.saveOnExit) RunSave();
-        this.terrainGenerator.Tick();
+        #else
+        RunSave();
+        #endif
+        
     }
 
     void SaveMetadata() {

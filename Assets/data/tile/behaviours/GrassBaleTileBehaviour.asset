@@ -16,5 +16,5 @@ MonoBehaviour:
   idOfWaterTile: 32
   idOfGrassTile: 35
   idOfStrawTile: 36
-  grassChanceEachRandomTick: 1
-  dryChanceEachRandomTick: 1
+  grassChanceEachRandomTick: 0.15
+  dryChanceEachRandomTick: 0.4
