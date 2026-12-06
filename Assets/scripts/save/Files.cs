@@ -1,17 +1,15 @@
 
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
 using UnityEngine;
 
-public class Files
-{
+public class Files {
     public static readonly string path = Application.persistentDataPath;
     public static readonly string savesPath = Path.Combine(path, "saves");
 
-    public static string GetOrCreatePath(string relativeSaveFilePath) {
+    public static string GetOrCreatePath(string dataPath, string relativeSaveFilePath) {
         var filePath = Path.Combine(Files.savesPath, $"{relativeSaveFilePath}");
         if (!File.Exists(filePath)) {
             var dir = Path.GetDirectoryName(filePath);
@@ -22,25 +20,21 @@ public class Files
         }
         return filePath;
     }
-    
+
     public static bool ExistsSave(string saveName) {
         var relativeSaveFilePath = $"{saveName}.json";
         var filePath = Path.Combine(Files.savesPath, $"{relativeSaveFilePath}");
         return File.Exists(filePath);
     }
 
-    public static List<Tuple<LevelData, String>> GetAllSaves() {
+    public static IEnumerable<LevelData.LevelInfo> GetAllSaves() {
         var allFilePaths = Directory.GetFiles(savesPath);
 
-        return allFilePaths.Select(
-            filePath => {
-                var relativeSaveFilePath = Path.GetRelativePath(savesPath, filePath);
-                var pathWOExtension = Path.ChangeExtension(relativeSaveFilePath, null);
-                return Tuple.Create(
-                    LevelData.LoadFromFile(pathWOExtension),
-                    pathWOExtension
-                );
-            }
-        ).ToList();
+        return allFilePaths
+            .Select(fullPath => Path.GetRelativePath(savesPath, fullPath))
+            .Select(relativePath => relativePath.Split('.').FirstOrDefault())
+            .Where(saveName => saveName is not null)
+            .Distinct()
+            .Select(saveName => LevelData.LoadInfoFromFileSync(saveName));
     }
 }

@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "TileGame.slnx"
+    "dotnet.defaultSolution": "TileGame - Multiplayer.slnx"
 }

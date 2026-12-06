@@ -145,8 +145,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -225,6 +225,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SaveSelection
   playerData: {fileID: 11400000, guid: b9af72d1b218db842a05f868a19b821e, type: 2}
   saveEntryInfo: {fileID: 7796581851713097131}
+  hostToggle: {fileID: 0}
 --- !u!1 &6357952030469469562
 GameObject:
   m_ObjectHideFlags: 0
@@ -378,6 +379,7 @@ MonoBehaviour:
   savePath: 
   saveSeed: 0
   playerStartPos: {x: 0, y: 0}
+  isSandboxMode: 0
 --- !u!1 &8162024630633330891
 GameObject:
   m_ObjectHideFlags: 0

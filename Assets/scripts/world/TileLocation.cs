@@ -3,45 +3,47 @@ using System;
 using UnityEngine;
 
 public struct TileLocation {
-    public readonly ChunkGameObject chunk;
+    public readonly Chunk chunk;
     public readonly Chunk.TileChunkPos positionInChunk;
-    public readonly Vector3 positionInWorld;
+    public readonly Vector2Int tilePositionInWorld;
     public readonly bool isBackground;
 
-    public TileLocation(ChunkGameObject chunk, Chunk.TileChunkPos tileChunkPos, Vector3 worldPos, bool isBackground) {
+    public TileLocation(Chunk chunk, Chunk.TileChunkPos tileChunkPos, Vector2Int worldTilePos, bool isBackground) {
         this.chunk = chunk;
         this.positionInChunk = tileChunkPos;
-        this.positionInWorld = worldPos;
+        this.tilePositionInWorld = worldTilePos;
         this.isBackground = isBackground;
     }
 
     public readonly bool TryResolve(out byte tile) {
         tile = default;
         try {
-            tile = this.chunk.chunk.GetTile(this.positionInChunk, this.isBackground);    
+            tile = this.chunk.GetTile(this.positionInChunk, this.isBackground);
             return true;
-        } catch (NullReferenceException) {
+        }
+        catch (NullReferenceException) {
             return false;
         }
     }
 
     public bool TryPut(byte tile, bool updateNeighbours = false) {
         try {
-            this.chunk.chunk.PutTile(this, tile, this.isBackground, updateNeighbours);    
+            this.chunk.PutTile(this, tile, this.isBackground, updateNeighbours);
             return true;
-        } catch (NullReferenceException) {
-            Debug.Log($"failed to place tile at: {this.positionInWorld}, tile id: {tile}");
+        }
+        catch (NullReferenceException) {
+            Debug.Log($"failed to place tile at: {this.tilePositionInWorld}, tile id: {tile}");
             return false;
         }
     }
 
     public readonly TileLocation AsBackground() {
-        return new(this.chunk, this.positionInChunk, this.positionInWorld, isBackground:true);
+        return new(this.chunk, this.positionInChunk, this.tilePositionInWorld, isBackground: true);
     }
     public readonly TileLocation AsForeground() {
-        return new(this.chunk, this.positionInChunk, this.positionInWorld, isBackground:false);
+        return new(this.chunk, this.positionInChunk, this.tilePositionInWorld, isBackground: false);
     }
-    
+
     public readonly bool IsSameLocation(TileLocation other) {
         return (
             other.chunk == this.chunk &&

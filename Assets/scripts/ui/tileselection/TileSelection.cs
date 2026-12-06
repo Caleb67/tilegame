@@ -7,8 +7,8 @@ public class TileSelection : MonoBehaviour {
     TileEntryName tileEntryInfo;
 
     void Start() {
-        this.uiManager = FindObjectOfType<UIManager>();
-        this.cursor = FindObjectOfType<PlaceTile>();
+        this.uiManager = FindAnyObjectByType<UIManager>();
+        this.cursor = GameData.s_myCursor;
         this.tileEntryInfo = GetComponentInChildren<TileEntryName>();
     }
 

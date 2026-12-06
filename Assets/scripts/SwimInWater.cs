@@ -2,9 +2,8 @@
 using System.Linq;
 using UnityEngine;
 
-public class SwimInWater : MonoBehaviour
-{
-    [SerializeField] ChunkManager chunkManager;
+public class SwimInWater : MonoBehaviour {
+    [SerializeField] Grid grid;
     [SerializeField] GlobalTileInfo globalTileInfo;
 
     [SerializeField] SpriteRenderer waterFoam;
@@ -22,21 +21,25 @@ public class SwimInWater : MonoBehaviour
             mask.gameObject.SetActive(false);
             this.spriteMasks[idx] = mask;
         }
+        this.grid = FindAnyObjectByType<WorldGridTag>().GetComponent<Grid>();
     }
 
     void Update() {
+        if (!GameData.isClientOrHost) return;
+
         var isInWater = IsInWater();
         this.waterFoam.enabled = isInWater;
         this.playerController.SetSwimming(isInWater);
-        
+
         MaskLand();
     }
 
     bool IsInWater() {
-        var success = this.chunkManager.TryGetTileLocation(
-            this.transform.position,
-            isBackground:true,
-            out var playerTilePosition
+        var editor = ClientChunkManager.s_instance.chunkEditor;
+        var gridPosition = this.grid.WorldToCell(this.transform.position);
+        var (success, playerTilePosition) = editor.GetTileLocation(
+            (Vector2Int)gridPosition,
+            isBackground: true
         );
         if (!success) {
             Debug.Log("not currently standing on a chunk?");
@@ -59,7 +62,7 @@ public class SwimInWater : MonoBehaviour
 
     void MaskLand() {
         var locations = GetAllTilesAround();
-        
+
         var idx = 0;
         while (idx < locations.Count()) {
             var location = locations[idx];
@@ -73,7 +76,8 @@ public class SwimInWater : MonoBehaviour
 
             var mask = this.spriteMasks[idx];
 
-            mask.transform.position = location.positionInWorld;
+            var worldPosition = this.grid.CellToWorld((Vector3Int)location.tilePositionInWorld);
+            mask.transform.position = worldPosition;
             mask.transform.position += new Vector3(0.5f, 0.5f);
             mask.sprite = this.globalTileInfo.GetSpriteForTile(this.maskShapeTileId);
 
@@ -81,15 +85,17 @@ public class SwimInWater : MonoBehaviour
                 mask.gameObject.SetActive(false);
             }
             else mask.gameObject.SetActive(true);
-            
+
             idx += 1;
         }
     }
     TileLocation[] GetAllTilesAround() {
-        var success = this.chunkManager.TryGetTileLocations(
-            this.transform.position + new Vector3(-1, -1),
-            width:3, height:3,
-            isBackground:true,
+        var editor = ClientChunkManager.s_instance.chunkEditor;
+        var gridPosition = (Vector2Int)this.grid.WorldToCell(this.transform.position);
+        var success = editor.TryGetTileLocations(
+            gridPosition + new Vector2Int(-1, -1),
+            width: 3, height: 3,
+            isBackground: true,
             out var positionsAroundPlayer
         );
         if (!success) return new TileLocation[0];

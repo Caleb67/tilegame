@@ -1,16 +1,17 @@
 using System;
 using Unity.Cinemachine;
+using Unity.Netcode;
+using Unity.Netcode.Components;
 using UnityEngine;
 
-public class PlayerController : MonoBehaviour
-{
+public class PlayerController : NetworkBehaviour {
     [Header("Player")]
     [SerializeField] float landMoveSpeed;
     [SerializeField] float waterMoveSpeed;
 
     [Space(10)]
     [SerializeField] float timeBeforeCanEditWorld;
-    
+
     [Header("Keybindings")]
     [Space(5)]
     [SerializeField] KeyCode save;
@@ -34,18 +35,19 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float maxCameraSize;
     [SerializeField] float minCameraSize;
     [SerializeField] CinemachineCamera camera;
-    
-    [Header("Data")]
-    [SerializeField] UIManager uiManager;
-    [SerializeField] PlayerData playerData;
 
-    Rigidbody2D body;
+    [Header("Data")]
+    [SerializeField] PlayerData playerData;
+    [SerializeField] ServerboundRPCs serverboundRPCs;
+
     PlaceTile cursor;
+    NetworkRigidbody2D body;
+    UIManager uiManager;
     float curMoveSpeed;
 
     bool canEditWorldNow = false;
 
-    
+
     public void SetSwimming(bool value) {
         this.curMoveSpeed = value
             ? this.waterMoveSpeed
@@ -54,22 +56,45 @@ public class PlayerController : MonoBehaviour
 
 
     void Start() {
-        this.curMoveSpeed = this.landMoveSpeed;
-        this.transform.position = this.playerData.playerStartPos;
-        this.body = GetComponent<Rigidbody2D>();
-        this.cursor = FindObjectOfType<PlaceTile>();
-
         Invoke(nameof(AllowEditingWorld), this.timeBeforeCanEditWorld);
     }
 
+    public override void OnNetworkSpawn() {
+        if (this.IsOwner) OnOwnersideNetworkSpawn();
+
+        this.curMoveSpeed = this.landMoveSpeed;
+
+        base.OnNetworkSpawn();
+    }
+
+    void OnOwnersideNetworkSpawn() {
+        this.body = GetComponent<NetworkRigidbody2D>();
+        this.camera = FindAnyObjectByType<CinemachineCamera>();
+        this.uiManager = UIManager.s_instance;
+
+        this.transform.position = this.playerData.myPlayer.playerPositon;
+
+        this.serverboundRPCs.InstantiateCursorRpc();
+    }
+
+    public void SetCursor(PlaceTile cursor) {
+        this.cursor = cursor;
+    }
+
     void FixedUpdate() {
+        if (!this.IsSpawned) return;
+        if (!this.IsOwner) return;
+
         var verticalAxis = Input.GetAxis("Vertical") * Time.deltaTime * this.curMoveSpeed;
         var horizontalAxis = Input.GetAxis("Horizontal") * Time.deltaTime * this.curMoveSpeed;
-        
-        this.body.linearVelocity = new Vector2(horizontalAxis, verticalAxis);
+
+        this.body.SetLinearVelocity(new Vector2(horizontalAxis, verticalAxis));
     }
 
     void LateUpdate() {
+        if (!this.IsSpawned) return;
+        if (!this.IsOwner) return;
+
         if (!UIManager.IsMouseOverUI()) {
             CursorAndCameraBehavior();
         }
@@ -77,15 +102,15 @@ public class PlayerController : MonoBehaviour
     }
 
     void MiscBehavior() {
-        if (Input.GetKeyDown(this.switchToBackground)) this.cursor.isBackground = true;
-        if (Input.GetKeyDown(this.switchToForeground)) this.cursor.isBackground = false;
+        if (Input.GetKeyDown(this.switchToBackground)) this.cursor.isBackground.Value = true;
+        if (Input.GetKeyDown(this.switchToForeground)) this.cursor.isBackground.Value = false;
 
         if (Input.GetKeyDown(this.selectNextTile)) this.cursor.SelectNextTile();
         if (Input.GetKeyDown(this.selectPrevTile)) this.cursor.SelectPrevTile();
 
 
         if (Input.GetKeyDown(this.save)) {
-            GetComponent<SaveState>().RunSave();
+            FindAnyObjectByType<SaveState>().RunSave();
         }
         if (Input.GetKeyDown(this.showInventory)) {
             this.uiManager.SetOrUnsetActiveUI(UIManager.UIType.Inventory);
@@ -99,13 +124,14 @@ public class PlayerController : MonoBehaviour
 
     }
 
-    void CursorAndCameraBehavior()
-    {
+    void CursorAndCameraBehavior() {
         var scroll = Input.mouseScrollDelta;
         var sizeDifference = scroll.y * this.zoomSpeed;
-        
+
         if (this.canEditWorldNow) {
-            if (Input.GetKey(this.placeTile)) this.cursor.PutTile();
+            if (Input.GetKey(this.placeTile)) {
+                this.cursor.PutTile();
+            }
             if (Input.GetKey(this.eraseTile)) this.cursor.EraseTile();
             if (Input.GetKey(this.pickTile)) this.cursor.PickTile();
         }

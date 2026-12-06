@@ -13,11 +13,23 @@ MonoBehaviour:
   m_Name: PlayerData
   m_EditorClassIdentifier: Assembly-CSharp::PlayerData
   <baseInventoryCapacity>k__BackingField: 1024
-  savePath: terrain_test
-  playerStartPos: {x: 0, y: 0}
-  saveSeed: 1
-  isSandboxMode: 1
+  saveName: TEST
+  metaSavePath: C:/Users/progr/AppData/LocalLow/Colicamer/TileGame\saves\TEST.meta.json
+  chunksSavePath: C:/Users/progr/AppData/LocalLow/Colicamer/TileGame\saves\TEST.chunks.json
+  saveSeed: 2
+  isSandboxMode: 0
   <inventory>k__BackingField:
     <capacityUnits>k__BackingField: 1024
-    <occupiedUnits>k__BackingField: 0
-    contents: []
+    <occupiedUnits>k__BackingField: 144
+    contents:
+    - id: 0
+      count: 64
+    - id: 5
+      count: 16
+  myPlayer:
+    playerPositon: {x: 0, y: 0}
+    playerName: 
+    inventory:
+      <capacityUnits>k__BackingField: 0
+      <occupiedUnits>k__BackingField: 0
+      contents: []

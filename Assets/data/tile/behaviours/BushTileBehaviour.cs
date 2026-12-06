@@ -2,8 +2,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "BushTileBehaviour", menuName = "Tile Behaviours/BushTileBehaviour")]
-public class BushTileBehaviour : TileBehaviour
-{
+public class BushTileBehaviour : TileBehaviour {
     [SerializeField] int indexOfBushTile;
     [SerializeField] int indexOfWoodTile;
     [Space(5)]
@@ -13,21 +12,22 @@ public class BushTileBehaviour : TileBehaviour
 
     [Space(10)]
     [Range(0f, 1f)]
-    [SerializeField] float spreadChanceEachRandomTick; 
+    [SerializeField] float spreadChanceEachRandomTick;
     [Range(0f, 1f)]
-    [SerializeField] float ashConsumptionChanceOnSpread; 
+    [SerializeField] float ashConsumptionChanceOnSpread;
     [Range(0f, 1f)]
-    [SerializeField] float woodChance; 
+    [SerializeField] float woodChance;
 
-    public override void OnRandomlyTick(TileLocation tileLocation, ChunkManager chunkManager) {
+    public override void OnRandomlyTick(TileLocation tileLocation) {
+        if (!GameData.isServer) return;
         if (tileLocation.isBackground) return;
         if (!ShouldSpread()) return;
 
         var positions = new[]{
-            Vector3Int.up, Vector3Int.down, 
+            Vector3Int.up, Vector3Int.down,
             Vector3Int.left, Vector3Int.right
         };
-        
+
         var (success, neighbours) = TileUtil.TryGetAllRelative(tileLocation, positions);
 
         foreach (var neighbour in neighbours) {
@@ -46,11 +46,11 @@ public class BushTileBehaviour : TileBehaviour
 
             neighbour.TryPut(
                 ShouldGrowWoodInstead()
-                    ? (byte) this.indexOfWoodTile
-                    : (byte) this.indexOfBushTile
+                    ? (byte)this.indexOfWoodTile
+                    : (byte)this.indexOfBushTile
             );
             if (ShouldConsumeAsh()) {
-                neighbourBackground.TryPut((byte) this.indexOfDirtTile);
+                neighbourBackground.TryPut((byte)this.indexOfDirtTile);
             }
             break;
         }

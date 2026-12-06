@@ -12,21 +12,27 @@ public class CreateNewSave : MonoBehaviour {
     [SerializeField] ChunkGameObject spawnChunkPrefab;
     public void OnClick() {
         var newSaveName = this.saveNameInputField.text;
-        if (string.IsNullOrEmpty(newSaveName)) return;
+        if (string.IsNullOrWhiteSpace(newSaveName)) return;
         if (Files.ExistsSave(newSaveName)) return;
-        
+
         var seed = ChooseSeed();
 
-        var newData = new LevelData();
-        
-        newData.saveName = newSaveName;
-        newData.saveSeed = seed;
-        newData.inventory.capacityUnits = this.initialInventoryCapacity;
-        newData.chunks.Add(this.spawnChunkPrefab.chunk);
-        newData.playerPositon = new Vector2(4f, 4f);
-        newData.isSandboxMode = this.sandboxModeToggle.isOn;
 
-        LevelData.Save(newSaveName, newData);
+        var levelInfo = new LevelData.LevelInfo {
+            players = new(),
+            saveName = newSaveName,
+            saveSeed = seed,
+            isSandboxMode = this.sandboxModeToggle.isOn
+        };
+
+        var newData = new LevelData();
+        newData.chunks.chunks = new() {
+            this.spawnChunkPrefab.chunk.Clone()
+        };
+        newData.chunks.chunks[0].MarkRequiresSave();
+
+        LevelData.SaveChunksSync(newSaveName, newData.chunks);
+        LevelData.SaveInfoSync(newSaveName, levelInfo);
 
         this.saveNameInputField.text = "";
         this.seedInputField.text = "";

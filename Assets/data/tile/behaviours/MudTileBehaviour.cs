@@ -2,17 +2,17 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "MudTileBehaviour", menuName = "Tile Behaviours/MudTileBehaviour")]
-public class MudTileBehaviour : TileBehaviour
-{
+public class MudTileBehaviour : TileBehaviour {
     [SerializeField] int idOfClayTile;
     [SerializeField] int idOfSandTile;
-    public override void OnPlaced(TileLocation tileLocation, ChunkManager chunkManager) {
-        OnUpdated(tileLocation, chunkManager);
+    public override void OnPlaced(TileLocation tileLocation) {
+        OnUpdated(tileLocation);
     }
 
-    public override void OnUpdated(TileLocation tileLocation, ChunkManager chunkManager) {
+    public override void OnUpdated(TileLocation tileLocation) {
+        if (!GameData.isServer) return;
         var positions = new[]{
-            Vector3Int.up, Vector3Int.down, 
+            Vector3Int.up, Vector3Int.down,
             Vector3Int.left, Vector3Int.right
         };
 
@@ -26,7 +26,7 @@ public class MudTileBehaviour : TileBehaviour
             if (!success) return;
             if (neighbourTile != this.idOfSandTile) return;
         }
-        
+
         tileLocation.TryPut((byte)this.idOfClayTile);
     }
 

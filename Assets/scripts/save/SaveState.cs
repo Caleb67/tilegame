@@ -1,42 +1,48 @@
-using Unity.VisualScripting;
+
 using UnityEngine;
 
 public class SaveState : MonoBehaviour {
     [Header("Debug")]
     [SerializeField] bool saveOnExit;
     [Header("Data")]
-    [SerializeField] TerrainGenerator terrainGenerator;
-    [SerializeField] Transform player;
     [SerializeField] PlayerData playerData;
-    
+
     public void RunSave() {
-        this.terrainGenerator.SetShouldSave();
-        this.playerData.inventory.Save();
+        if (!GameData.isServer) return;
+
+        var chunkManager = ServerChunkManager.s_instance;
+        chunkManager.SetShouldSave();
+
         SaveMetadata();
-        this.terrainGenerator.Tick();
+        chunkManager.SaveAll();
     }
 
     public void Start() {
         this.playerData.Load();
-        this.playerData.inventory.LoadFromFile();
+        //this.playerData.inventory.Load().Wait();
     }
 
     void OnApplicationQuit() {
-        ChunkManager.s_instance.CleanTickers();
-        #if UNITY_EDITOR
+        if (!GameData.isServer) return;
+
+        TickManager.s_instance.CleanTickers();
+#if UNITY_EDITOR
         if (this.saveOnExit) RunSave();
-        #else
+#else
         RunSave();
-        #endif
-        
+#endif
     }
 
     void SaveMetadata() {
-        var data = LevelData.LoadFromFile(this.playerData.savePath);
-        data.saveName = this.playerData.savePath;
+        var data = LevelData.LoadInfoFromFileSync(this.playerData.saveName);
+
+        data.saveName = this.playerData.saveName;
         data.saveSeed = this.playerData.saveSeed;
-        data.playerPositon = this.player.position;
         data.isSandboxMode = this.playerData.isSandboxMode;
-        LevelData.Save(this.playerData.savePath, data);
+        data.players = ServerPlayersManager.s_instance.GetPlayersToSave();
+
+        LevelData.SaveInfoSync(this.playerData.saveName, data);
     }
+
+
 }

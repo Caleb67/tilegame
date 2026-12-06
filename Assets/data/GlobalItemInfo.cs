@@ -22,4 +22,14 @@ public class GlobalItemInfo : ScriptableObject {
     
     [DictionaryDisplay(keyLabel = "Tile ID", valueLabel = "Item Contents")]
     [SerializeField] public Dictionary<int, TileItemContents> tileItemContents = new(256);
+
+    public static GlobalItemInfo s_instance {
+        get; private set;
+    }
+
+    void OnEnable() {
+        if (s_instance == null) {
+            s_instance = this;
+        }
+    }
 }

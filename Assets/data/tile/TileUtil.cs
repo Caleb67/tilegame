@@ -4,32 +4,36 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class TileUtil
-{
+public class TileUtil {
     public static (bool success, IEnumerable<TileLocation> locations) TryGetAllRelative(
         TileLocation location, Vector3Int[] relativePositions
     ) {
+        ChunkManager2 chunkManager =
+                GameData.isServer
+                ? ServerChunkManager.s_instance
+                : ClientChunkManager.s_instance;
+        var editor = chunkManager.chunkEditor;
         var results = relativePositions
             .Select(pos => {
-                var success = ChunkManager.s_instance.TryGetTileLocation(
-                    location.positionInWorld + pos, 
-                    location.isBackground,
-                    out var relativeLocation
+                var (success, relativeLocation) = editor.GetTileLocation(
+                    location.tilePositionInWorld + (Vector2Int)pos,
+                    location.isBackground
                 );
                 return new {
-                    success, relativeLocation
+                    success,
+                    relativeLocation
                 };
             })
             .Where(locationInfo => locationInfo.success)
             .Select(locationInfo => locationInfo.relativeLocation);
-        
+
         var success = results.Count() == relativePositions.Count();
         return (success, results);
     }
 
     public static bool AllNeighboursAre(TileLocation location, byte tileId) {
         var positions = new[]{
-            Vector3Int.up, Vector3Int.down, 
+            Vector3Int.up, Vector3Int.down,
             Vector3Int.left, Vector3Int.right
         };
 
@@ -38,7 +42,7 @@ public class TileUtil
 
         var results = neighbours.Where(
             neighbourLocation => neighbourLocation
-                .TryResolve(out byte neighbourId) != false 
+                .TryResolve(out byte neighbourId) != false
                 && neighbourId == tileId
         );
 
@@ -47,7 +51,7 @@ public class TileUtil
 
     public static bool AnyNeighboursAre(TileLocation location, byte tileId) {
         var positions = new[]{
-            Vector3Int.up, Vector3Int.down, 
+            Vector3Int.up, Vector3Int.down,
             Vector3Int.left, Vector3Int.right
         };
 
@@ -55,7 +59,7 @@ public class TileUtil
 
         var results = neighbours.Where(
             neighbourLocation => neighbourLocation
-                .TryResolve(out byte neighbourId) != false 
+                .TryResolve(out byte neighbourId) != false
                 && neighbourId == tileId
         );
 

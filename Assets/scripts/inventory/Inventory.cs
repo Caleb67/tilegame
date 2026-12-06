@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 [Serializable]
@@ -17,9 +18,9 @@ public class Inventory {
     public List<Item> contents = new();
 
     public bool CanFit(uint units) {
-        return 
+        return
         this.occupiedUnits + units
-                <= 
+                <=
         this.capacityUnits;
     }
 
@@ -27,7 +28,7 @@ public class Inventory {
         var totalUnits = definition.sizeUnits * item.count;
         return CanFit(totalUnits);
     }
-    
+
     public bool TryPut(Item item, GlobalItemInfo.ItemDefinition definition) {
         var totalUnits = definition.sizeUnits * item.count;
 
@@ -42,7 +43,7 @@ public class Inventory {
     public bool TryTake(Item item, GlobalItemInfo.ItemDefinition definition) {
         var idx = this.contents.FindIndex(it => it.id == item.id);
         if (idx == -1) return false;
-        
+
         var storedItem = this.contents[idx];
 
         if (item.count > storedItem.count) return false;
@@ -52,14 +53,14 @@ public class Inventory {
 
         if (storedItem.count == 0) this.contents.RemoveAt(idx);
         else this.contents[idx] = storedItem;
-        
+
         return true;
     }
-    
+
     private void AddItem(Item item) {
         var idx = this.contents.FindIndex(it => it.id == item.id);
         if (idx == -1) {
-            this.contents.Add(new Item{id = item.id, count = 0});
+            this.contents.Add(new Item { id = item.id, count = 0 });
             idx = this.contents.Count - 1;
         }
         var storedItem = this.contents[idx];
@@ -68,8 +69,7 @@ public class Inventory {
     }
 
     public Inventory Clone() {
-        var newInventory = new Inventory
-        {
+        var newInventory = new Inventory {
             capacityUnits = this.capacityUnits,
             occupiedUnits = this.occupiedUnits,
             contents = new List<Item>(this.contents)
@@ -83,20 +83,36 @@ public class Inventory {
         this.occupiedUnits = other.occupiedUnits;
     }
 
-    public void Save() {
-        var savePath = PlayerData.s_instance.savePath;
-        var data = LevelData.LoadFromFile(savePath);
-        data.inventory = this;
-        LevelData.Save(savePath, data);
+    public (NetworkInventoryData metadata, Item[] contents) AsNetworkSerializable() {
+        var metadata = new NetworkInventoryData {
+            capacityUnits = this.capacityUnits,
+            occupiedUnits = this.occupiedUnits
+        };
+        return (metadata, this.contents.ToArray());
     }
 
-    public void LoadFromFile() {
-        var savePath = PlayerData.s_instance.savePath;
-        var baseInventoryCapacity = PlayerData.s_instance.baseInventoryCapacity;
-        var data = LevelData.LoadFromFile(savePath);
-        ReplaceWith(data.inventory);
-        if (this.capacityUnits == 0) {
-            this.capacityUnits = baseInventoryCapacity;    
-        }
+    public static Inventory FromNetworkSerializable(NetworkInventoryData metadata, Item[] contents) {
+        return new Inventory {
+            capacityUnits = metadata.capacityUnits,
+            occupiedUnits = metadata.occupiedUnits,
+            contents = contents.ToList()
+        };
+    }
+
+    public override bool Equals(object obj) {
+        if (obj is null) return false;
+        if (obj is not Inventory other) return false;
+
+        return other.capacityUnits == this.capacityUnits
+            && other.occupiedUnits == this.occupiedUnits
+            && other.contents.SequenceEqual(this.contents);
+    }
+
+    public override int GetHashCode() {
+        return (
+            this.capacityUnits,
+            this.occupiedUnits,
+            this.contents
+        ).GetHashCode();
     }
 }

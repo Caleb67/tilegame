@@ -11,17 +11,34 @@ public class UIManager : MonoBehaviour {
     public enum UIType {
         None = 0,
         Inventory = 1,
-        TileSelection = 2
+        TileSelection = 2,
+        PlayerSelection = 3
     }
+
+    static UIManager _s_instance;
+    public static UIManager s_instance {
+        get {
+            if (_s_instance == null)
+            {
+                _s_instance = FindAnyObjectByType<UIManager>();
+            }
+            return _s_instance;
+        }
+    }
+
 
     [DictionaryDisplay(keyLabel = "UI", valueLabel = "Path")]
     [SerializeField] Dictionary<UIType, String> uiPaths;
     
 
-    UIType currentUi = UIType.None;
-    UIType nextUi = UIType.None;
+    public UIType currentUi {get; private set;} = UIType.None;
+    public UIType nextUi {get; private set;} = UIType.None;
     bool wasChanged = false;
-    
+
+    public bool HasUI(UIType type) {
+        return this.currentUi == type || this.nextUi == type;
+    }
+
     public void SetActiveUI(UIType type) {
         this.wasChanged = true;
         this.nextUi = type;

@@ -5,8 +5,7 @@ using System.Linq;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "FireTileBehaviour", menuName = "Tile Behaviours/FireTileBehaviour")]
-public class FireTileBehaviour : TileBehaviour
-{
+public class FireTileBehaviour : TileBehaviour {
     [SerializeField] int idOfMagmaTile;
 
     [Space(10)]
@@ -27,18 +26,17 @@ public class FireTileBehaviour : TileBehaviour
     [Header("Ceramic Behaviour")]
     [SerializeField] int idOfCeramicTile;
     [SerializeField] List<int> idsOfClayTiles = new();
-    
+
 
     List<TileLocation> activeFires = new();
 
     readonly System.Random random = new();
-    public override void OnPlaced(TileLocation tileLocation, ChunkManager chunkManager) {
-        
-
-        var success = chunkManager.TryGetTileLocation(
-            tileLocation.positionInWorld, 
-            isBackground:true,
-            out var location
+    public override void OnPlaced(TileLocation tileLocation) {
+        if (!GameData.isServer) return;
+        var editor = ServerChunkManager.s_instance.chunkEditor;
+        var (success, location) = editor.GetTileLocation(
+            tileLocation.tilePositionInWorld,
+            isBackground: true
         );
         if (!success) return;
 
@@ -58,23 +56,25 @@ public class FireTileBehaviour : TileBehaviour
 
         this.activeFires.Add(tileLocation);
     }
-    public override void OnDestroyed(TileLocation tileLocation, ChunkManager chunkManager) {
+    public override void OnDestroyed(TileLocation tileLocation) {
+        if (!GameData.isServer) return;
         //Debug.Log("test?");
         this.activeFires.RemoveAll(loc => tileLocation.IsSameLocation(loc));
     }
 
-    void TickFire(TileLocation tileLocation, ChunkManager chunkManager) {
+    void TickFire(TileLocation tileLocation) {
+        if (!GameData.isServer) return;
         var positions = new[]{
-            Vector3Int.up, Vector3Int.down, 
+            Vector3Int.up, Vector3Int.down,
             Vector3Int.left, Vector3Int.right
         };
 
-        var (success, neighbours) = TileUtil.TryGetAllRelative(tileLocation, positions);
+        var (_, neighbours) = TileUtil.TryGetAllRelative(tileLocation, positions);
 
         foreach (var neighbour in neighbours) {
             var neighbourBackground = neighbour.AsBackground();
 
-            success = neighbour.TryResolve(
+            var success = neighbour.TryResolve(
                 out byte aboveTile
             );
             if (!success) continue;
@@ -84,9 +84,9 @@ public class FireTileBehaviour : TileBehaviour
             if (!success) continue;
 
             if (aboveTile != this.idOfEmptyTile) continue;
-            
 
-            
+
+
             if (IsBurnableTile(backgroundTile)) {
                 neighbour.TryPut((byte)this.idOfFireTile);
                 neighbourBackground.TryPut((byte)this.idOfAshTile);
@@ -96,7 +96,7 @@ public class FireTileBehaviour : TileBehaviour
                 neighbourBackground.TryPut((byte)this.idOfCeramicTile);
             }
         }
-        
+
         if (this.random.NextDouble() < this.extinguishChance) {
             tileLocation.TryPut((byte)this.idOfEmptyTile);
         }
@@ -104,6 +104,7 @@ public class FireTileBehaviour : TileBehaviour
 
     public override IEnumerator Ticker() {
         while (true) {
+            yield return new WaitForEndOfFrame();
             this.activeFires.RemoveAll(
                 it => it.TryResolve(out var _) == false
             );
@@ -112,8 +113,7 @@ public class FireTileBehaviour : TileBehaviour
             var toTick = this.activeFires.ToList();
             foreach (var fireLocation in toTick) {
                 TickFire(
-                    fireLocation,
-                    ChunkManager.s_instance
+                    fireLocation
                 );
             }
 
@@ -121,8 +121,7 @@ public class FireTileBehaviour : TileBehaviour
         }
     }
 
-    public override void QuitTicking()
-    {
+    public override void QuitTicking() {
         var toTick = this.activeFires.ToList();
         foreach (var fireLocation in toTick) {
             fireLocation.TryPut((byte)this.idOfEmptyTile);

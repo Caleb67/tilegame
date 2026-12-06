@@ -2,8 +2,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "GrassBaleTileBehaviour", menuName = "Tile Behaviours/GrassBaleTileBehaviour")]
-public class GrassBaleTileBehaviour : TileBehaviour
-{
+public class GrassBaleTileBehaviour : TileBehaviour {
     [SerializeField] int idOfEmptyTile;
     [Space(10)]
     [SerializeField] int idOfWaterTile;
@@ -13,11 +12,12 @@ public class GrassBaleTileBehaviour : TileBehaviour
 
     [Space(10)]
     [Range(0f, 1f)]
-    [SerializeField] float grassChanceEachRandomTick; 
+    [SerializeField] float grassChanceEachRandomTick;
     [Range(0f, 1f)]
-    [SerializeField] float dryChanceEachRandomTick; 
+    [SerializeField] float dryChanceEachRandomTick;
 
-    public override void OnRandomlyTick(TileLocation tileLocation, ChunkManager chunkManager) {
+    public override void OnRandomlyTick(TileLocation tileLocation) {
+        if (!GameData.isServer) return;
         if (IsDry(tileLocation)) TryDry(tileLocation);
         else TryGrowGrass(tileLocation);
     }
@@ -31,7 +31,7 @@ public class GrassBaleTileBehaviour : TileBehaviour
         if (!ShouldDry()) return;
         tileLocation.TryPut((byte)this.idOfStrawTile);
     }
-    
+
     private bool IsDry(TileLocation tileLocation) {
         return !TileUtil.AnyNeighboursAre(tileLocation, (byte)this.idOfWaterTile);
     }
