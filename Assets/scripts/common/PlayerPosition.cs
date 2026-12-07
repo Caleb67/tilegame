@@ -18,6 +18,10 @@ public class PlayerPosition : NetworkBehaviour {
         if (this.IsOwner) FindAnyObjectByType<Coordinates>().SetPlayer(this);
     }
 
+    public override void OnNetworkSpawn() {
+        base.OnNetworkSpawn();
+    }
+
     void LateUpdate() {
         if (!this.IsSpawned) return;
         if (!this.IsOwner) return;
@@ -30,9 +34,11 @@ public class PlayerPosition : NetworkBehaviour {
         if (calculatedChunkPos != this.chunkPos.Value) {
             this.chunkPos.Value = calculatedChunkPos;
         }
-
     }
 
+    void FromTransform() {
+
+    }
     static Vector2Int CalculateChunkPos(Vector2Int worldTilePos) {
         return new Vector2Int(
             (int)Mathf.Floor(worldTilePos.x / (float)Chunk.CHUNK_SIZE),

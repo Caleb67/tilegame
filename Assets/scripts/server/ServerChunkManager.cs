@@ -1,6 +1,8 @@
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Unity.Collections;
 using UnityEngine;
 using static System.Linq.Enumerable;
@@ -22,7 +24,7 @@ public class ServerChunkManager : ChunkManager2 {
 
     List<Chunk> loadedChunks = new();
 
-    LevelData.LevelChunkData levelChunkData;
+    ServerChunkIO chunkIO;
 
     public override IEnumerable<Chunk> GetLoadedChunks() {
         return this.loadedChunks.AsReadOnly();
@@ -31,7 +33,8 @@ public class ServerChunkManager : ChunkManager2 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() {
         this.chunkLoadBufferRadius = this.chunkLoadRadius + 1;
-        this.levelChunkData = LevelData.LoadChunksFromFileSync(
+
+        this.chunkIO = new(
             this.playerData.saveName
         );
     }
@@ -43,6 +46,12 @@ public class ServerChunkManager : ChunkManager2 {
             MarkCleanAroundPlayer(player);
             LoadNewAroundPlayer(player);
         }
+        var needsSave = this.loadedChunks
+            .Where(it => it.isModified);
+
+        this.chunkIO.AddChunksToSave(needsSave);
+
+        this.chunkIO.Tick();
     }
 
     void MarkCleanAroundPlayer(PlayerChunkLoader player) {
@@ -69,11 +78,9 @@ public class ServerChunkManager : ChunkManager2 {
         var range = MakeBufferRange(playerChunkPos);
 
         foreach (var pos in range) {
-
             var containsPos = this.loadedChunks.Any(chunk => chunk.position == pos);
-
             if (containsPos) continue;
-            else LoadOrGenerate(pos);
+            else TryLoadOrGenerate(pos);
         }
 
     }
@@ -82,12 +89,14 @@ public class ServerChunkManager : ChunkManager2 {
 
     protected override void UnloadChunk(Chunk chunk, Vector2Int chunkPos) {
         if (chunk.MustSave()) {
-            WriteToFileBuffer(chunk, chunk.position);
+            this.chunkIO.AddChunkToSave(chunk);
         }
         this.loadedChunks.RemoveSwapBack(chunk);
     }
 
-    public Chunk LoadOrGenerate(Vector2Int chunkPos) {
+    public void TryLoadOrGenerate(Vector2Int chunkPos) {
+        if (!this.chunkIO.canRead) return;
+
         var chunk = LoadFromFileBuffer(chunkPos);
 
         if (chunk == null) {
@@ -95,31 +104,23 @@ public class ServerChunkManager : ChunkManager2 {
         }
         chunk.isDirty = false;
         this.loadedChunks.Add(chunk);
-        return chunk;
     }
 
     Chunk LoadFromFileBuffer(Vector2Int chunkPos) {
-        var savedChunks = this.levelChunkData.chunks;
-        var chunk = savedChunks.FirstOrDefault(it => it.position == chunkPos);
-        chunk?.MarkRequiresSave();
-        return chunk;
-    }
-
-    void WriteToFileBuffer(Chunk chunk, Vector2Int chunkPos) {
-        if (this.levelChunkData.chunks == null) this.levelChunkData.chunks = new();
-
-        this.levelChunkData.chunks.RemoveAll(
-            savedChunk => savedChunk.position == chunkPos
-        );
-        this.levelChunkData.chunks.Add(chunk);
-
+        var (success, chunk) = this.chunkIO.TryGet(chunkPos);
+        if (!success) return null;
+        else return chunk;
     }
 
     public override void SaveAll() {
-        foreach (var chunk in this.loadedChunks) {
+        Chunk chunk;
+        while ((chunk = this.loadedChunks.FirstOrDefault()) != null) {
             UnloadChunk(chunk, chunk.position);
         }
 
-        LevelData.SaveChunksSync(this.playerData.saveName, this.levelChunkData);
+        this.chunkIO.AddChunksToSave(this.loadedChunks);
+        this.chunkIO.Tick(); // block?
     }
+
+
 }

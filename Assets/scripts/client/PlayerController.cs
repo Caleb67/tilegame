@@ -44,9 +44,7 @@ public class PlayerController : NetworkBehaviour {
     NetworkRigidbody2D body;
     UIManager uiManager;
     float curMoveSpeed;
-
     bool canEditWorldNow = false;
-
 
     public void SetSwimming(bool value) {
         this.curMoveSpeed = value
@@ -71,8 +69,6 @@ public class PlayerController : NetworkBehaviour {
         this.body = GetComponent<NetworkRigidbody2D>();
         this.camera = FindAnyObjectByType<CinemachineCamera>();
         this.uiManager = UIManager.s_instance;
-
-        this.transform.position = this.playerData.myPlayer.playerPositon;
 
         this.serverboundRPCs.InstantiateCursorRpc();
     }

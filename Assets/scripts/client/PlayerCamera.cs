@@ -10,7 +10,7 @@ public class PlayerCamera : NetworkBehaviour {
 
     void OwnCamera() {
         var camera = FindAnyObjectByType<CinemachineCamera>();
-        camera.LookAt = this.transform;
+        //camera.LookAt = this.transform;
         camera.Follow = this.transform;
     }
 }

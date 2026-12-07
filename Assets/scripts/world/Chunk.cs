@@ -96,6 +96,13 @@ public class Chunk : INetworkSerializable {
         }
     }
 
+    public Chunk ReplaceWith(Chunk other) {
+        Assert.IsTrue(other.position == this.position);
+        this.backgroundData = other.backgroundData;
+        this.foregroundData = other.foregroundData;
+        return this;
+    }
+
     byte GetForegroundData(TileChunkPos pos) {
         return this.foregroundData[pos.x + (CHUNK_SIZE * pos.y)];
     }

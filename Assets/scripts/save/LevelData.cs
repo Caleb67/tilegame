@@ -75,4 +75,15 @@ public class LevelData {
         var chunkdataOut = JsonUtility.ToJson(chunks);
         File.WriteAllText(chunkDataPath, chunkdataOut);
     }
+
+    public static async Task SaveChunks(String saveName, LevelChunkData chunks) {
+        var dataPath = Files.savesPath;
+
+        await Awaitable.BackgroundThreadAsync();
+
+        var chunkDataPath = Files.GetOrCreatePath(dataPath, $"{saveName}.chunks.json");
+
+        var chunkdataOut = JsonUtility.ToJson(chunks);
+        await File.WriteAllTextAsync(chunkDataPath, chunkdataOut);
+    }
 }

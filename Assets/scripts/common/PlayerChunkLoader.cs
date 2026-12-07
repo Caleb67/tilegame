@@ -28,7 +28,6 @@ public class PlayerChunkLoader : NetworkBehaviour {
     }
 
     public override void OnNetworkSpawn() {
-        if (this.IsServer) OnServersideSpawn();
         if (this.IsOwner) OnClientsideSpawn();
         base.OnNetworkSpawn();
     }
@@ -42,13 +41,13 @@ public class PlayerChunkLoader : NetworkBehaviour {
 
         this.position.chunkPos.OnValueChanged += ClientFetchChunks;
     }
-    void OnServersideSpawn() {
-        var serverChunkManager = ServerChunkManager.s_instance;
-        if (!serverChunkManager.players.Contains(this)) {
-            serverChunkManager.players.Add(this);
-            serverChunkManager.BaseTick();
-        }
-    }
+    /*     void OnServersideSpawn() {
+            var serverChunkManager = ServerChunkManager.s_instance;
+            if (!serverChunkManager.players.Contains(this)) {
+                serverChunkManager.players.Add(this);
+                serverChunkManager.BaseTick();
+            }
+        } */
 
     void Update() {
         if (!this.IsSpawned) return;
@@ -56,7 +55,7 @@ public class PlayerChunkLoader : NetworkBehaviour {
 
         if (!this.hasLoadedFirstChunks) {
             this.hasLoadedFirstChunks = true;
-            ClientFetchChunks(this.curChunkPos.Value, this.curChunkPos.Value);
+            ClientFetchChunks(this.position.chunkPos.Value, this.position.chunkPos.Value);
         }
         //ClientFetchChunks();
     }
