@@ -1177,9 +1177,45 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1500823298}
     - target: {fileID: 8552045766698878309, guid: f072e3e1359ae8947b0766fd07375048, type: 3}
+      propertyPath: fixedStructures.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8552045766698878309, guid: f072e3e1359ae8947b0766fd07375048, type: 3}
       propertyPath: <defaultChunkPrefab>k__BackingField
       value: 
       objectReference: {fileID: 7184265725398044658, guid: 1bbf9c7615c1d0a4f9a3bf29746fc512, type: 3}
+    - target: {fileID: 8552045766698878309, guid: f072e3e1359ae8947b0766fd07375048, type: 3}
+      propertyPath: fixedStructures.Array.data[0].key.x
+      value: -12
+      objectReference: {fileID: 0}
+    - target: {fileID: 8552045766698878309, guid: f072e3e1359ae8947b0766fd07375048, type: 3}
+      propertyPath: fixedStructures.Array.data[0].value
+      value: 
+      objectReference: {fileID: 8725344452250469827, guid: c4f6b150c3a8426459bd1ab78de1067d, type: 3}
+    - target: {fileID: 8552045766698878309, guid: f072e3e1359ae8947b0766fd07375048, type: 3}
+      propertyPath: fixedStructures.Array.data[1].key.x
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 8552045766698878309, guid: f072e3e1359ae8947b0766fd07375048, type: 3}
+      propertyPath: fixedStructures.Array.data[1].value
+      value: 
+      objectReference: {fileID: 8725344452250469827, guid: 73912261222058742976cfa8eefe2500, type: 3}
+    - target: {fileID: 8552045766698878309, guid: f072e3e1359ae8947b0766fd07375048, type: 3}
+      propertyPath: fixedStructures.Array.data[2].key.y
+      value: -12
+      objectReference: {fileID: 0}
+    - target: {fileID: 8552045766698878309, guid: f072e3e1359ae8947b0766fd07375048, type: 3}
+      propertyPath: fixedStructures.Array.data[2].value
+      value: 
+      objectReference: {fileID: 8725344452250469827, guid: 67ab09cb6ff4a6043b90751d88f87db8, type: 3}
+    - target: {fileID: 8552045766698878309, guid: f072e3e1359ae8947b0766fd07375048, type: 3}
+      propertyPath: fixedStructures.Array.data[3].key.y
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 8552045766698878309, guid: f072e3e1359ae8947b0766fd07375048, type: 3}
+      propertyPath: fixedStructures.Array.data[3].value
+      value: 
+      objectReference: {fileID: 8725344452250469827, guid: 311f80e7dbe1e7c46b7968a10bcf7796, type: 3}
     m_RemovedComponents:
     - {fileID: 5126844320556314443, guid: f072e3e1359ae8947b0766fd07375048, type: 3}
     m_RemovedGameObjects: []

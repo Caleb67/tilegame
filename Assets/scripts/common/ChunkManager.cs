@@ -73,7 +73,7 @@ public abstract class ChunkManager2 : MonoBehaviour {
     public void BaseTick() {
         foreach (var chunk in GetLoadedChunks()) {
             chunk.isDirty = true;
-            //chunk.canPerformBehaviours = false;
+            chunk.canPerformBehaviours = false;
         }
 
         Tick();

@@ -100,6 +100,11 @@ public class ServerTerrainGenerator : MonoBehaviour {
     [field: SerializeField]
     public ChunkGameObject defaultChunkPrefab { get; private set; }
 
+    [Header("Structures")]
+    [DictionaryDisplay(keyLabel = "Chunk Position", valueLabel = "Structure")]
+
+    [SerializeField] Dictionary<Vector2Int, ChunkGameObject> fixedStructures = new();
+
     [Header("Data")]
     [SerializeField] PlayerData playerData;
 
@@ -125,6 +130,13 @@ public class ServerTerrainGenerator : MonoBehaviour {
             this.offsetX, this.offsetY,
             this.noiseLayers
         );
+
+        var fixedStructure = this.fixedStructures.GetValueOrDefault(chunkPos);
+        if (fixedStructure != null) {
+            var chunk = fixedStructure.chunk.Clone();
+            chunk.position = chunkPos;
+            return chunk;
+        }
 
         foreach (var variant in this.variants) {
             if (rand > variant.lowerThreshold) {

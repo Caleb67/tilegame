@@ -50,12 +50,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a86642ebf857ee149b2ded48d82d88e0, type: 2}
   - {fileID: 11400000, guid: 55f87c9c07a2c8b4c92dbb8d117dd7a1, type: 2}
   - {fileID: 11400000, guid: e806dcbf7e69ff84195c8a87bf6ac5f5, type: 2}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: ca5e5ab48d535614290ef0394e0ebf36, type: 2}
+  - {fileID: 11400000, guid: 18e45cf7071be374584ee0769b42dc8b, type: 2}
+  - {fileID: 11400000, guid: d0df7f5a9f9930e45aa98661fdd0fd25, type: 2}
+  - {fileID: 11400000, guid: cf1c1120b8c2e1d4eafdaadc7b5143b1, type: 2}
+  - {fileID: 11400000, guid: f82ce7eec22f5454c9a1892dc267c195, type: 2}
+  - {fileID: 11400000, guid: 1819d34f0f368c94ea826c461c2f63a3, type: 2}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
@@ -272,7 +272,7 @@ MonoBehaviour:
   backgroundEmptyID: 32
   foregroundEmptyID: 0
   <placeablesStartID>k__BackingField: 1
-  <placeablesEndID>k__BackingField: 36
+  <placeablesEndID>k__BackingField: 42
   tileNames:
   - key: 1
     value: GRAY BRICKS
@@ -348,6 +348,18 @@ MonoBehaviour:
     value: GRASS
   - key: 36
     value: STRAW
+  - key: 37
+    value: OBELISK
+  - key: 38
+    value: OBELISK TILE
+  - key: 39
+    value: FIRE RUNE
+  - key: 40
+    value: NATURE RUNE
+  - key: 41
+    value: WATER RUNE
+  - key: 42
+    value: WIND RUNE
   tileBehaviours:
   - key: 4
     value: {fileID: 11400000, guid: ad0d0bfab0e18dc4bb57fb4f48ca8117, type: 2}
