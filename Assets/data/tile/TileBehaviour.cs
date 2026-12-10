@@ -69,7 +69,7 @@ public class TileBehaviour : ScriptableObject {
 
             if (tileInfo.tileBehaviours.ContainsKey(neighbourTile)) {
                 tileInfo.tileBehaviours[neighbourTile].OnUpdated(
-                    new TileLocation()
+                    neighbourLocation
                 );
             }
         }
