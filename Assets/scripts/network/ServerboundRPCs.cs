@@ -1,4 +1,5 @@
 
+using System;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -39,6 +40,21 @@ public class ServerboundRPCs : NetworkBehaviour {
         else this.clientboundRPCs.SendChunkDataRpc(chunk);
     }
 
+    const string CHUNK_WARNING = "client chunks inconsistent with server? that chunk doesn't exist on server!";
+    const string BACKGROUND_WARNING = "client data inconsistent with server? cant place that in background on server!";
+    const string FOREGROUND_WARNING = "client data inconsistent with server? cant place that in foreground on server!";
+    String GetInvWarning(InvResult result) => result switch {
+        InvResult.NO_ITEMS
+            => "client inventory inconsistent with server? missing needed resources in inventory on server!",
+        InvResult.NO_ESSENCE
+            => "client inventory inconsistent with server? missing essence in inventory on server!",
+        InvResult.NO_SPACE
+            => "client inventory inconsistent with server? not enough space in inventory on server!",
+        InvResult.SUCCESS
+            => "why did we log an error on success?",
+
+        _ => throw new NotImplementedException("hey fix this")
+    };
 
     [Rpc(SendTo.Authority)]
     public void PutTileRpc(Vector2Int tilePosition, byte tileId, bool isBackground) {
@@ -54,7 +70,7 @@ public class ServerboundRPCs : NetworkBehaviour {
         var (chunkPos, _) = chunkManager.CalculateChunkPos(tilePosition);
         var (success, chunk) = chunkManager.GetChunk(chunkPos);
         if (!success) {
-            Debug.LogWarning("client chunks inconsistent with server? that chunk doesn't exist on server!");
+            Debug.LogWarning(CHUNK_WARNING);
             this.clientboundRPCs.SendPutTileFailRpc(invMetadata, invContents);
         }
 
@@ -66,17 +82,17 @@ public class ServerboundRPCs : NetworkBehaviour {
         );
 
         var testInventory = playerInventory.Clone();
-        success = PlaceTileVerifier.CanObtainResourcesFromTile(
+        var result = PlaceTileVerifier.CanObtainResourcesFromTile(
             testInventory, originalTile
         );
-        if (!success) {
-            Debug.LogWarning("client inventory inconsistent with server? no room in inventory on server!");
+        if (result is not InvResult.SUCCESS) {
+            Debug.LogWarning(GetInvWarning(result));
             return;
         }
 
-        success = PlaceTileVerifier.CanSpendResourcesForTile(testInventory, tileId);
-        if (!success) {
-            Debug.LogWarning("client inventory inconsistent with server? not enough resources in inventory on server!");
+        result = PlaceTileVerifier.CanSpendResourcesForTile(testInventory, tileId);
+        if (result is not InvResult.SUCCESS) {
+            Debug.LogWarning(GetInvWarning(result));
             this.clientboundRPCs.SendPutTileFailRpc(invMetadata, invContents);
             return;
         }
@@ -84,12 +100,12 @@ public class ServerboundRPCs : NetworkBehaviour {
         var onlyInBackground = GlobalTileInfo.s_instance.backgroundExclusiveTiles;
         var onlyInForeground = GlobalTileInfo.s_instance.foregroundExclusiveTiles;
         if (onlyInForeground.Contains(tileId) && isBackground) {
-            Debug.LogWarning("client data inconsistent with server? cant place that in background on server!");
+            Debug.LogWarning(BACKGROUND_WARNING);
             this.clientboundRPCs.SendPutTileFailRpc(invMetadata, invContents);
             return;
         }
         if (onlyInBackground.Contains(tileId) && !isBackground) {
-            Debug.LogWarning("client data inconsistent with server? cant place that in foreground on server!");
+            Debug.LogWarning(FOREGROUND_WARNING);
             this.clientboundRPCs.SendPutTileFailRpc(invMetadata, invContents);
             return;
         }

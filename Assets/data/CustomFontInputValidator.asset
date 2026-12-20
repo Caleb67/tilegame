@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9532d3733fd3ba499343b96a8330af4, type: 3}
   m_Name: CustomFontInputValidator
   m_EditorClassIdentifier: Assembly-CSharp::CustomFontInputValidator
-  spriteAsset: {fileID: 11400000, guid: bfaa32ab504594d4a889e03d11271e05, type: 2}
+  fontAsset: {fileID: 11400000, guid: eb71aa4406b35bb45838905f4124b17d, type: 2}

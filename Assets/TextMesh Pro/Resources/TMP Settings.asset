@@ -17,7 +17,7 @@ MonoBehaviour:
   m_enableKerning: 1
   m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
-  m_enableTintAllSprites: 0
+  m_enableTintAllSprites: 1
   m_enableParseEscapeCharacters: 1
   m_EnableRaycastTarget: 1
   m_GetFontFeaturesAtRuntime: 1

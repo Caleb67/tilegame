@@ -224,8 +224,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveSelection
   playerData: {fileID: 11400000, guid: b9af72d1b218db842a05f868a19b821e, type: 2}
-  saveEntryInfo: {fileID: 7796581851713097131}
-  hostToggle: {fileID: 0}
 --- !u!1 &6357952030469469562
 GameObject:
   m_ObjectHideFlags: 0
@@ -292,10 +290,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: (SAVE NAME)
+  m_text: TEST
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d810116455ac5e448a7bee656c37eb41, type: 2}
-  m_sharedMaterial: {fileID: -8242182563370769991, guid: d810116455ac5e448a7bee656c37eb41, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb71aa4406b35bb45838905f4124b17d, type: 2}
+  m_sharedMaterial: {fileID: -2667098728636903553, guid: eb71aa4406b35bb45838905f4124b17d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -311,7 +309,7 @@ MonoBehaviour:
     bottomLeft: {r: 1, g: 1, b: 1, a: 1}
     bottomRight: {r: 1, g: 1, b: 1, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 11400000, guid: bfaa32ab504594d4a889e03d11271e05, type: 2}
+  m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
@@ -319,17 +317,17 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 32.2
+  m_fontSize: 37.85
   m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 32.2
+  m_fontSizeMax: 45
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 22.7
+  m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
@@ -376,10 +374,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e4d1f17967b65f40a7014ae0f232158, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveEntryName
-  savePath: 
-  saveSeed: 0
-  playerStartPos: {x: 0, y: 0}
-  isSandboxMode: 0
+  levelInfo:
+    players: []
+    saveName: 
+    saveSeed: 0
+    isSandboxMode: 0
 --- !u!1 &8162024630633330891
 GameObject:
   m_ObjectHideFlags: 0
@@ -447,10 +446,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SEED ( )
+  m_text: SEED (1)
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d810116455ac5e448a7bee656c37eb41, type: 2}
-  m_sharedMaterial: {fileID: -8242182563370769991, guid: d810116455ac5e448a7bee656c37eb41, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb71aa4406b35bb45838905f4124b17d, type: 2}
+  m_sharedMaterial: {fileID: -2667098728636903553, guid: eb71aa4406b35bb45838905f4124b17d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -466,7 +465,7 @@ MonoBehaviour:
     bottomLeft: {r: 1, g: 1, b: 1, a: 1}
     bottomRight: {r: 1, g: 1, b: 1, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 11400000, guid: bfaa32ab504594d4a889e03d11271e05, type: 2}
+  m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
@@ -474,17 +473,17 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30
+  m_fontSize: 37.85
   m_fontSizeBase: 30
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 45
   m_fontStyle: 0
   m_HorizontalAlignment: 4
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 22.7
+  m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0

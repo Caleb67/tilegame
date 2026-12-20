@@ -37,163 +37,205 @@ MonoBehaviour:
     name: Grass
   - sizeUnits: 1
     name: Straw
+  - sizeUnits: 1
+    name: Fire
+  - sizeUnits: 1
+    name: Water
+  - sizeUnits: 1
+    name: Wind
+  - sizeUnits: 1
+    name: Nature
+  - sizeUnits: 4
+    name: Obsidian
   tileItemContents:
   - key: 1
     value:
       items:
       - id: 0
         count: 2
+      essence: 0
   - key: 2
     value:
       items:
       - id: 0
         count: 2
+      essence: 0
   - key: 5
     value:
       items:
       - id: 3
         count: 1
+      essence: 0
   - key: 3
     value:
       items:
       - id: 2
         count: 2
+      essence: 0
   - key: 6
     value:
       items:
       - id: 2
         count: 1
+      essence: 0
   - key: 7
     value:
       items:
       - id: 0
         count: 1
+      essence: 0
   - key: 8
     value:
       items:
       - id: 2
         count: 2
+      essence: 0
   - key: 9
     value:
       items:
       - id: 1
         count: 4
+      essence: 0
   - key: 10
     value:
       items:
       - id: 1
         count: 1
+      essence: 0
   - key: 11
     value:
       items:
       - id: 1
         count: 2
+      essence: 0
   - key: 12
     value:
       items:
       - id: 4
         count: 1
+      essence: 0
   - key: 13
     value:
       items:
       - id: 4
         count: 1
+      essence: 0
   - key: 14
     value:
       items:
       - id: 5
         count: 2
+      essence: 0
   - key: 4
     value:
       items:
       - id: 3
         count: 1
+      essence: 0
   - key: 15
     value:
       items:
       - id: 6
         count: 1
+      essence: 0
   - key: 16
     value:
       items:
       - id: 7
         count: 1
+      essence: 0
   - key: 17
     value:
       items:
       - id: 7
         count: 2
+      essence: 0
   - key: 18
     value:
       items:
       - id: 7
         count: 1
+      essence: 0
   - key: 19
     value:
       items:
       - id: 7
         count: 2
+      essence: 0
   - key: 20
     value:
       items:
       - id: 7
         count: 1
+      essence: 0
   - key: 21
     value:
       items:
       - id: 7
         count: 2
+      essence: 0
   - key: 22
     value:
       items: []
+      essence: 1
   - key: 23
     value:
       items:
       - id: 8
         count: 1
+      essence: 0
   - key: 24
     value:
       items:
       - id: 9
         count: 1
+      essence: 0
   - key: 25
     value:
       items:
       - id: 9
         count: 1
+      essence: 0
   - key: 26
     value:
       items:
       - id: 9
         count: 1
+      essence: 0
   - key: 27
     value:
       items:
       - id: 9
         count: 1
+      essence: 0
   - key: 28
     value:
       items:
       - id: 9
         count: 1
+      essence: 0
   - key: 29
     value:
       items:
       - id: 9
         count: 1
+      essence: 0
   - key: 30
     value:
       items:
       - id: 9
         count: 1
+      essence: 0
   - key: 31
     value:
       items:
       - id: 9
         count: 1
+      essence: 0
   - key: 32
     value:
       items: []
+      essence: 0
   - key: 33
     value:
       items:
@@ -201,18 +243,76 @@ MonoBehaviour:
         count: 2
       - id: 0
         count: 1
+      essence: 0
   - key: 34
     value:
       items:
       - id: 10
         count: 4
+      essence: 0
   - key: 35
     value:
       items:
       - id: 10
         count: 2
+      essence: 0
   - key: 36
     value:
       items:
       - id: 11
         count: 2
+      essence: 0
+  - key: 37
+    value:
+      items:
+      - id: 16
+        count: 1
+      essence: 0
+  - key: 38
+    value:
+      items:
+      - id: 16
+        count: 2
+      essence: 0
+  - key: 39
+    value:
+      items:
+      - id: 12
+        count: 1
+      essence: 0
+  - key: 40
+    value:
+      items:
+      - id: 15
+        count: 1
+      essence: 0
+  - key: 41
+    value:
+      items:
+      - id: 13
+        count: 1
+      essence: 0
+  - key: 42
+    value:
+      items:
+      - id: 14
+        count: 1
+      essence: 0
+  essenceItems:
+  - key: 1
+    value:
+      id: 12
+      essenceColor: {r: 0.7735849, g: 0.27967897, b: 0, a: 1}
+  - key: 2
+    value:
+      id: 13
+      essenceColor: {r: 0.13883945, g: 0.30212545, b: 0.4528302, a: 1}
+  - key: 4
+    value:
+      id: 15
+      essenceColor: {r: 0.08815208, g: 0.5849056, b: 0.0027589954, a: 1}
+  - key: 3
+    value:
+      id: 14
+      essenceColor: {r: 0.4009434, g: 0.86237884, b: 1, a: 1}
+  <noEssenceValue>k__BackingField: 0

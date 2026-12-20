@@ -24,12 +24,16 @@ public class Inventory {
         this.capacityUnits;
     }
 
-    public bool CanFit(Item item, GlobalItemInfo.ItemDefinition definition) {
+    public bool CanFit(Item item) {
+        var definition = GlobalItemInfo.s_instance.itemDefinitions[item.id];
+
         var totalUnits = definition.sizeUnits * item.count;
         return CanFit(totalUnits);
     }
 
-    public bool TryPut(Item item, GlobalItemInfo.ItemDefinition definition) {
+    public bool TryPut(Item item) {
+        var definition = GlobalItemInfo.s_instance.itemDefinitions[item.id];
+
         var totalUnits = definition.sizeUnits * item.count;
 
         if (!CanFit(totalUnits)) return false;
@@ -40,7 +44,9 @@ public class Inventory {
         return true;
     }
 
-    public bool TryTake(Item item, GlobalItemInfo.ItemDefinition definition) {
+    public bool TryTake(Item item) {
+        var definition = GlobalItemInfo.s_instance.itemDefinitions[item.id];
+
         var idx = this.contents.FindIndex(it => it.id == item.id);
         if (idx == -1) return false;
 
@@ -56,6 +62,11 @@ public class Inventory {
 
         return true;
     }
+
+    public bool Has(int itemId)
+        => this.contents.Any(
+            it => it.id == itemId
+        );
 
     private void AddItem(Item item) {
         var idx = this.contents.FindIndex(it => it.id == item.id);

@@ -78,10 +78,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlaceTile
   ShowTopMostFoldoutHeaderGroup: 1
   errorPrompt: {fileID: 8149514843604588774}
-  spamDelay: 1
+  spamDelay: 0.5
   notEnoughResources: NO RESOURCES
+  missingEssence: MISSING ESSENCE
   notEnoughInventorySpace: NO INVENTORY SPACE
-  cannotPlaceInBackground: CANT IN BACKGROUND
+  cannotPlaceInBackground: CANT PLACE IN BACKGROUND
   cannotPlaceInForeground: CANT PLACE IN FOREGROUND
   globalTileInfo: {fileID: 11400000, guid: 88a689ffcaa4d22458fb14296d6f395c, type: 2}
   globalItemInfo: {fileID: 11400000, guid: bb6ceb64fff7c744d9db926461347f4b, type: 2}
@@ -239,7 +240,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: ABCDEFGHIJKLMNOPQRSTUVWXYZ
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d810116455ac5e448a7bee656c37eb41, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb71aa4406b35bb45838905f4124b17d, type: 2}
   m_sharedMaterial: {fileID: 0}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -247,7 +248,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.990566, g: 0.5034759, b: 0, a: 1}
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -274,7 +275,7 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 19.66
+  m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0

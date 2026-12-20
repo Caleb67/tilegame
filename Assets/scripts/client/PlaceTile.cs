@@ -12,11 +12,22 @@ public class PlaceTile : NetworkBehaviour {
     [TextArea(3, 3)]
     [SerializeField] String notEnoughResources;
     [TextArea(3, 3)]
+    [SerializeField] String missingEssence;
+    [TextArea(3, 3)]
     [SerializeField] String notEnoughInventorySpace;
     [TextArea(3, 3)]
     [SerializeField] String cannotPlaceInBackground;
     [TextArea(3, 3)]
     [SerializeField] String cannotPlaceInForeground;
+
+    const String SUCCESS_PROMPT = "SUCCESS SHOULDNT SHOW ERROR";
+    String GetInvErrorPrompt(InvResult result) => result switch {
+        InvResult.NO_ITEMS => this.notEnoughResources,
+        InvResult.NO_ESSENCE => this.missingEssence,
+        InvResult.NO_SPACE => this.notEnoughInventorySpace,
+        InvResult.SUCCESS => SUCCESS_PROMPT,
+        _ => throw new NotImplementedException("hey fix this")
+    };
 
     [Space(10)]
     [Header("Tile Info")]
@@ -121,19 +132,19 @@ public class PlaceTile : NetworkBehaviour {
         );
 
         var testInventory = PlayerData.s_instance.inventory.Clone();
-        success = PlaceTileVerifier.CanObtainResourcesFromTile(
+        var result = PlaceTileVerifier.CanObtainResourcesFromTile(
             testInventory, originalTile
         );
-        if (!success) {
-            this.errorPrompt.ShouldShow(this.notEnoughInventorySpace);
+        if (result is not InvResult.SUCCESS) {
+            this.errorPrompt.ShouldShow(GetInvErrorPrompt(result));
             return;
         }
 
         var newTileId = (byte)this.index.Value;
 
-        success = PlaceTileVerifier.CanSpendResourcesForTile(testInventory, newTileId);
-        if (!success) {
-            this.errorPrompt.ShouldShow(this.notEnoughResources);
+        result = PlaceTileVerifier.CanSpendResourcesForTile(testInventory, newTileId);
+        if (result is not InvResult.SUCCESS) {
+            this.errorPrompt.ShouldShow(GetInvErrorPrompt(result));
             return;
         }
 
@@ -180,11 +191,11 @@ public class PlaceTile : NetworkBehaviour {
         if (originalTile == emptyTileToPut) return;
 
         var testInventory = PlayerData.s_instance.inventory.Clone();
-        success = PlaceTileVerifier.CanObtainResourcesFromTile(
+        var result = PlaceTileVerifier.CanObtainResourcesFromTile(
             testInventory, originalTile
         );
-        if (!success) {
-            this.errorPrompt.ShouldShow(this.notEnoughInventorySpace);
+        if (result is not InvResult.SUCCESS) {
+            this.errorPrompt.ShouldShow(GetInvErrorPrompt(result));
             return;
         }
 
