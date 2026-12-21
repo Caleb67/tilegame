@@ -12,6 +12,12 @@ public class SwimInWater : MonoBehaviour {
     [SerializeField] SpriteMask waterEffectsMaskPrefab;
     [SerializeField] int maskShapeTileId;
 
+    public void OnDestroy() {
+        foreach (var mask in this.spriteMasks) {
+            Destroy(mask);
+        }
+    }
+
     SpriteMask[] spriteMasks = new SpriteMask[9];
 
     void Start() {

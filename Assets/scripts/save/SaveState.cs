@@ -44,5 +44,4 @@ public class SaveState : MonoBehaviour {
         LevelData.SaveInfoSync(this.playerData.saveName, data);
     }
 
-
 }

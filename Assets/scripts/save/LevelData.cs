@@ -75,7 +75,6 @@ public class LevelData {
         var chunkdataOut = JsonUtility.ToJson(chunks);
         File.WriteAllText(chunkDataPath, chunkdataOut);
     }
-
     public static async Task SaveChunks(String saveName, LevelChunkData chunks) {
         var dataPath = Files.savesPath;
 

@@ -30,7 +30,6 @@ public class ServerPlayersManager : MonoBehaviour {
         NetworkManager.Singleton.OnClientDisconnectCallback += DisconnectPlayer;
     }
 
-
     [NonSerialized] public Dictionary<ulong, PlayerInfo> players = new();
 
     public List<PlayerInfo> availablePlayers = new();
@@ -86,6 +85,20 @@ public class ServerPlayersManager : MonoBehaviour {
         return this.players.Values
             .Concat(this.availablePlayers)
             .ToList();
+    }
+
+    [Rpc(SendTo.Everyone)]
+    public void CleanupPlayerRpc(NetworkObject me) {
+        if (GameData.isServer) {
+            SavePlayerData(me);
+        }
+        me.GetComponentInChildren<SwimInWater>()
+            .OnDestroy();
+    }
+
+    void SavePlayerData(NetworkObject player) {
+        var position = player.transform.position;
+        this.players[player.OwnerClientId].playerPositon = position;
     }
 
     public void DisconnectPlayer(ulong clientId) {
