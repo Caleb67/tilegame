@@ -100,11 +100,6 @@ public class ServerTerrainGenerator : MonoBehaviour {
     [field: SerializeField]
     public ChunkGameObject defaultChunkPrefab { get; private set; }
 
-    [Header("Structures")]
-    [DictionaryDisplay(keyLabel = "Chunk Position", valueLabel = "Structure")]
-
-    [SerializeField] Dictionary<Vector2Int, ChunkGameObject> fixedStructures = new();
-
     [Header("Data")]
     [SerializeField] PlayerData playerData;
 
@@ -116,36 +111,54 @@ public class ServerTerrainGenerator : MonoBehaviour {
 
     int seed;
 
-    public Chunk Generate(Vector2Int chunkPos) {
+
+    public (float noise, float variance) GetNoise(Vector2Int chunkPos) {
         float x = chunkPos.x + 0.001f;
         float y = chunkPos.y + 0.001f;
 
+        var noise = Noise.Average(
+            x, y,
+            this.offsetX, this.offsetY,
+            this.noiseLayers
+        );
         float variance = Mathf.Clamp01(Mathf.PerlinNoise(
             (x * this.scaleX) + this.varianceOffsetX,
             (y * this.scaleY) + this.varianceOffsetY
         ));
 
-        var rand = Noise.Average(
-            x, y,
-            this.offsetX, this.offsetY,
-            this.noiseLayers
-        );
+        return (noise, variance);
+    }
 
-        var fixedStructure = this.fixedStructures.GetValueOrDefault(chunkPos);
-        if (fixedStructure != null) {
-            var chunk = fixedStructure.chunk.Clone();
-            chunk.position = chunkPos;
-            return chunk;
-        }
+    public Chunk Generate(Vector2Int chunkPos) {
+        var fixedStructure = Structures.s_instance.Get(chunkPos);
+        if (fixedStructure is not null) return fixedStructure;
+
+        var (noise, variance) = GetNoise(chunkPos);
 
         foreach (var variant in this.variants) {
-            if (rand > variant.lowerThreshold) {
+            if (noise > variant.lowerThreshold) {
                 var chunk = variant.Choose(variance).chunk.Clone();
                 chunk.position = chunkPos;
                 return chunk;
             }
         }
+
+        Debug.Log($"noise value {noise} has no variant");
+
         return this.defaultChunkPrefab.chunk;
+    }
+
+    public uint GetVariant(Vector2Int chunkPos) {
+        var (noise, _) = GetNoise(chunkPos);
+        var withIdxs = this.variants
+            .Select((it, idx) => (it, idx));
+
+        foreach (var (variant, idx) in withIdxs) {
+            if (noise > variant.lowerThreshold) return (uint)idx;
+        }
+
+        Debug.Log($"noise value {noise} has no variant");
+        return 0;
     }
 
     void Start() {

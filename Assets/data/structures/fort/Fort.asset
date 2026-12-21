@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 816ea95c89317724ab3b4fe583d1db29, type: 3}
+  m_Name: Fort
+  m_EditorClassIdentifier: Assembly-CSharp::Structure
+  chunks:
+  - {fileID: 8725344452250469827, guid: e1a8cb6a19da78645a96e729d515a57f, type: 3}
+  - {fileID: 8725344452250469827, guid: 2676d1e76435f794d8f304d6b39f1cf9, type: 3}
+  - {fileID: 8725344452250469827, guid: da85f28937bd1c54a9901b826742313d, type: 3}
+  - {fileID: 8725344452250469827, guid: 61ea45618e7182345ad35ab3f19a07a2, type: 3}
+  - {fileID: 8725344452250469827, guid: df3dc3ab1b249ce418dc6a2cce5a5449, type: 3}
+  - {fileID: 8725344452250469827, guid: cf0e76d32e7bd534a9bf22f4cc6ac4ce, type: 3}
+  - {fileID: 8725344452250469827, guid: 1e8954e0345b3b249a53ccd156431187, type: 3}
+  - {fileID: 8725344452250469827, guid: 2968b37281c09cb47b7f22c3bd6a041a, type: 3}
+  - {fileID: 8725344452250469827, guid: a79f7833f27496d47aa928d4fca51d44, type: 3}
+  lowerThreshold: 0.9
