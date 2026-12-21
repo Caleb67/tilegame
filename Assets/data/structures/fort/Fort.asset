@@ -12,6 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 816ea95c89317724ab3b4fe583d1db29, type: 3}
   m_Name: Fort
   m_EditorClassIdentifier: Assembly-CSharp::Structure
+  lowerThreshold: 0.6
+  spreadScale: 100
+  requiresVariant: 1
+  requiredVariant: 0
   chunks:
   - {fileID: 8725344452250469827, guid: e1a8cb6a19da78645a96e729d515a57f, type: 3}
   - {fileID: 8725344452250469827, guid: 2676d1e76435f794d8f304d6b39f1cf9, type: 3}
@@ -22,6 +26,3 @@ MonoBehaviour:
   - {fileID: 8725344452250469827, guid: 1e8954e0345b3b249a53ccd156431187, type: 3}
   - {fileID: 8725344452250469827, guid: 2968b37281c09cb47b7f22c3bd6a041a, type: 3}
   - {fileID: 8725344452250469827, guid: a79f7833f27496d47aa928d4fca51d44, type: 3}
-  lowerThreshold: 0.9
-  requiresVariant: 1
-  requiredVariant: 0

@@ -13,7 +13,7 @@ public class Structures : ScriptableObject {
     [DictionaryDisplay(keyLabel = "Chunk Position", valueLabel = "Structure")]
     [SerializeField] Dictionary<Vector2Int, ChunkGameObject> fixedStructures = new();
 
-    [SerializeField] List<Structure> structures = new();
+    [SerializeField] List<Structure3x3> structures = new();
 
     public Chunk Get(Vector2Int chunkPos) {
         var fixedChunk = this.fixedStructures.GetValueOrDefault(chunkPos);

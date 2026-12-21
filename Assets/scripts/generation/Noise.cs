@@ -7,9 +7,9 @@ public static class Noise {
         => (float)xxHash3.Hash64(pos).x / uint.MaxValue;
 
     public static float Scattered2D(Vector2Int pos, float scale) {
-        var threshold = 1f / scale + 0.001f;
-        var noise = Noise.Random2D(pos);
-        if (noise <= threshold) return 1f - noise;
+        var threshold = 1f / Mathf.Max(1f, scale);
+        var noise = Random2D(pos);
+        if (noise <= threshold) return 1f;
         else return 0;
     }
 }
