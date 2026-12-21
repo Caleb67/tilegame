@@ -100,6 +100,7 @@ public class Chunk : INetworkSerializable {
         Assert.IsTrue(other.position == this.position);
         this.backgroundData = other.backgroundData;
         this.foregroundData = other.foregroundData;
+        this.isUnchanged = other.isUnchanged;
         return this;
     }
 

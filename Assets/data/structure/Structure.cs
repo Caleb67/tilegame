@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Assertions;
 using static System.Linq.Enumerable;
 
 public abstract class Structure : ScriptableObject {

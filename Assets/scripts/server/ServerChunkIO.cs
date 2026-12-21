@@ -53,7 +53,7 @@ public class ServerChunkIO {
 
         await Awaitable.BackgroundThreadAsync();
 
-        var storedChunkData = await LevelData.LoadChunksFromFile(saveName);
+        var storedChunkData = this.levelChunkDataResult.Result;
 
         foreach (var chunk in storedChunkData.chunks) {
             var success = chunksToSave.Remove(
@@ -64,6 +64,10 @@ public class ServerChunkIO {
             else {
                 chunk.ReplaceWith(queuedChunk);
             }
+        }
+
+        foreach (var chunk in chunksToSave.Values) {
+            storedChunkData.chunks.Add(chunk);
         }
 
         await LevelData.SaveChunks(saveName, storedChunkData);

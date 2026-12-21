@@ -116,9 +116,9 @@ public class ServerChunkManager : ChunkManager2 {
         Chunk chunk;
         while ((chunk = this.loadedChunks.FirstOrDefault()) != null) {
             UnloadChunk(chunk, chunk.position);
+            this.loadedChunks.Remove(chunk);
         }
 
-        this.chunkIO.AddChunksToSave(this.loadedChunks);
         this.chunkIO.Tick(); // block?
     }
 
