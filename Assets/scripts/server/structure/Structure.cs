@@ -15,6 +15,9 @@ public class Structure : ScriptableObject {
     [Range(0, 1f)]
     [SerializeField] float lowerThreshold;
 
+    [SerializeField] bool requiresVariant;
+    [SerializeField] uint requiredVariant;
+
     public Chunk Get(Vector2Int chunkPos) {
         var (position, center) = FromCenter(chunkPos);
         if (position is not Position.NONE) return center;
@@ -43,6 +46,12 @@ public class Structure : ScriptableObject {
         );
         var isValid = noise >= this.lowerThreshold;
         if (!isValid) return (Position.NONE, null);
+
+        var terrain = ServerTerrainGenerator.s_instance;
+        var variant = terrain.GetVariant(centerPos);
+        if (this.requiresVariant && variant != this.requiredVariant) {
+            return (Position.NONE, null);
+        }
 
         var chunk = FromPosition(Position.MIDDLE_CENTER);
         chunk.position = centerPos;

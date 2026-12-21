@@ -23,3 +23,5 @@ MonoBehaviour:
   - {fileID: 8725344452250469827, guid: 2968b37281c09cb47b7f22c3bd6a041a, type: 3}
   - {fileID: 8725344452250469827, guid: a79f7833f27496d47aa928d4fca51d44, type: 3}
   lowerThreshold: 0.9
+  requiresVariant: 1
+  requiredVariant: 0
