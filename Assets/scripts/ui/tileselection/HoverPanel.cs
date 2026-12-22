@@ -13,8 +13,11 @@ public class HoverPanel : MonoBehaviour {
         }
         ClearPanel();
         var ITEM_DATA = GlobalItemInfo.s_instance;
+        var TILE_MANAGER = TileManager.s_instance;
 
-        var contents = ITEM_DATA.tileItemContents[tileId];
+        var tileEntry = TILE_MANAGER.GetEntry((byte)tileId);
+        var contents = tileEntry.contents;
+
         var list = new StringBuilder();
         foreach (var item in contents.items) {
             var itemName = ITEM_DATA.itemDefinitions[item.id].name;

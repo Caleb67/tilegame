@@ -28,10 +28,6 @@ public class GlobalItemInfo : ScriptableObject {
         public Color essenceColor;
     }
 
-
-    [DictionaryDisplay(keyLabel = "Tile ID", valueLabel = "Item Contents")]
-    [SerializeField] public Dictionary<int, TileItemContents> tileItemContents = new(256);
-
     [DictionaryDisplay(keyLabel = "Essence", valueLabel = "Item ID")]
     [SerializeField] public Dictionary<Essence, EssenceItem> essenceItems = new(4);
 

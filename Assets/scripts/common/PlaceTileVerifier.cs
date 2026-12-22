@@ -10,15 +10,12 @@ public class PlaceTileVerifier : MonoBehaviour {
             return InvResult.SUCCESS;
         }
 
+        var TILE_MANAGER = TileManager.s_instance;
         var ITEM_DATA = GlobalItemInfo.s_instance;
 
-        var TILE_ITEM_CONTENTS = ITEM_DATA.tileItemContents;
+        var tileEntry = TILE_MANAGER.GetEntry((byte)tileToPlaceIdx);
 
-        var newTileRequirements = TILE_ITEM_CONTENTS.GetValueOrDefault(
-            tileToPlaceIdx,
-            GlobalItemInfo.TileItemContents.NONE
-        );
-
+        var newTileRequirements = tileEntry.contents;
 
         var noEssence = newTileRequirements.essence == ITEM_DATA.noEssenceValue;
         if (!noEssence) {
@@ -50,12 +47,12 @@ public class PlaceTileVerifier : MonoBehaviour {
             return InvResult.SUCCESS;
         }
 
-        var TILE_ITEM_CONTENTS = GlobalItemInfo.s_instance.tileItemContents;
+        var TILE_MANAGER = TileManager.s_instance;
+        var ITEM_DATA = GlobalItemInfo.s_instance;
 
-        var originalTileContents = TILE_ITEM_CONTENTS.GetValueOrDefault(
-            tileToRemove,
-            GlobalItemInfo.TileItemContents.NONE
-        );
+        var tileEntry = TILE_MANAGER.GetEntry((byte)tileToRemove);
+
+        var originalTileContents = tileEntry.contents;
 
         var result = originalTileContents.items
             .Where(
