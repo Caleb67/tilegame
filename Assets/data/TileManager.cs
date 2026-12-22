@@ -13,14 +13,10 @@ public class TileManager : ScriptableObject {
     public record TileEntry {
         public String name;
         public TileBase tile;
-
         public TileExclusivity exclusivity;
         public bool placeable;
-
         public TileBehaviour behaviour;
-
         public GlobalItemInfo.TileItemContents contents;
-
 
         public void ReplaceWith(TileEntry other) {
             this.name = other.name;
@@ -44,6 +40,14 @@ public class TileManager : ScriptableObject {
 
     public int maxEntries = 256;
 
+    [field: Space(10)]
+    [field: SerializeField]
+    public byte backgroundEmptyID { get; private set; }
+    [field: SerializeField]
+    public byte foregroundEmptyID { get; private set; }
+
+    public static TileManager s_instance { get; private set; }
+
     public bool AddEntry(TileEntry entry) {
         if (this.entries.Count >= this.maxEntries) {
             Debug.LogWarning("cannot add anymore tiles!");
@@ -52,11 +56,41 @@ public class TileManager : ScriptableObject {
         this.entries.Add(entry);
         return true;
     }
-
-    public static TileManager s_instance {
-        get; private set;
+    public TileEntry GetEntry(byte tileId) {
+        var entry = this.entriesMap.GetValueOrDefault(tileId);
+        return entry
+            ?? TGDebug.LogErrorAndReturn(
+                $"no tile entry for tile id: {tileId}, default to entry 0",
+                this.entries.First()
+            );
     }
 
+    public int FindPreviousPlaceableIdx(int tileId) {
+        while (tileId - 1 != tileId) {
+            if (tileId == 0) tileId = this.maxEntries - 1;
+            else tileId -= 1;
+
+            if (GetEntry((byte)tileId).placeable) return tileId;
+        }
+
+        return TGDebug.LogErrorAndReturn(
+            $"not a single placeable tile found",
+            0
+        );
+    }
+    public int FindNextPlaceableIdx(int tileId) {
+        while (tileId + 1 != tileId) {
+            if (tileId == this.maxEntries - 1) tileId = 0;
+            else tileId += 1;
+
+            if (GetEntry((byte)tileId).placeable) return tileId;
+        }
+
+        return TGDebug.LogErrorAndReturn(
+            $"not a single placeable tile found",
+            0
+        );
+    }
 
     public Sprite GetSpriteForTile(int tileId) {
         var tile = this.entriesMap[(byte)tileId];
@@ -70,7 +104,6 @@ public class TileManager : ScriptableObject {
             )
         };
     }
-
 
     void OnEnable() {
         if (s_instance == null) {

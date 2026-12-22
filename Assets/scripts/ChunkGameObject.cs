@@ -1,22 +1,20 @@
 using System;
 using System.Linq;
-using static System.Linq.Enumerable;
+using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using UnityEditor;
-using Unity.VisualScripting;
+using static System.Linq.Enumerable;
 
-public class ChunkGameObject : MonoBehaviour
-{
+public class ChunkGameObject : MonoBehaviour {
     public Chunk chunk;
-    
+
     [SerializeField] Tilemap backgroundTiles;
     [SerializeField] Tilemap foregroundTiles;
 
 #if UNITY_EDITOR
     [CustomEditor(typeof(ChunkGameObject))]
-    public class FillChunkDataFromTilemap : Editor
-    {
+    public class FillChunkDataFromTilemap : Editor {
         public override void OnInspectorGUI() {
             DrawDefaultInspector();
 
@@ -31,19 +29,23 @@ public class ChunkGameObject : MonoBehaviour
 
         void FillChunkData(ChunkGameObject chunk) {
             var bounds = new BoundsInt(
-                new(0,0,0), new(Chunk.CHUNK_SIZE, Chunk.CHUNK_SIZE, 1)
+                new(0, 0, 0), new(Chunk.CHUNK_SIZE, Chunk.CHUNK_SIZE, 1)
             );
-            TileBase[] backgroundData = new TileBase[Chunk.CHUNK_SIZE*Chunk.CHUNK_SIZE];
+            TileBase[] backgroundData = new TileBase[Chunk.CHUNK_SIZE * Chunk.CHUNK_SIZE];
             var _ = chunk.backgroundTiles.GetTilesBlockNonAlloc(bounds, backgroundData);
-        
-            TileBase[] foregroundData = new TileBase[Chunk.CHUNK_SIZE*Chunk.CHUNK_SIZE];
+
+            TileBase[] foregroundData = new TileBase[Chunk.CHUNK_SIZE * Chunk.CHUNK_SIZE];
             _ = chunk.foregroundTiles.GetTilesBlockNonAlloc(bounds, foregroundData);
 
             var backgroundDataIds = backgroundData.Select(
-                tile => (byte)GlobalTileInfo.s_instance.tiles.IndexOf(tile)
+                tile => (byte)TileManager.s_instance.entries.FindIndex(
+                    it => it.tile == tile
+                )
             ).ToArray();
             var foregroundDataIds = foregroundData.Select(
-                tile => (byte)GlobalTileInfo.s_instance.tiles.IndexOf(tile)
+                tile => (byte)TileManager.s_instance.entries.FindIndex(
+                    it => it.tile == tile
+                )
             ).ToArray();
 
             var lengthToCopy = Math.Min(chunk.chunk.backgroundData.Length, backgroundDataIds.Length);

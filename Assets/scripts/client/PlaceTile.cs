@@ -31,7 +31,6 @@ public class PlaceTile : NetworkBehaviour {
 
     [Space(10)]
     [Header("Tile Info")]
-    [SerializeField] GlobalTileInfo globalTileInfo;
     [SerializeField] GlobalItemInfo globalItemInfo;
 
     public NetworkVariable<bool> isBackground = new(value: false,
@@ -89,33 +88,24 @@ public class PlaceTile : NetworkBehaviour {
     public void SelectPrevTile() {
         if (!CanManage()) return;
 
-        var placeableStartID = this.globalTileInfo.placeablesStartID;
-        var placeableEndID = this.globalTileInfo.placeablesEndID;
-        if (this.index.Value <= placeableStartID) this.index.Value = placeableEndID;
-        else this.index.Value -= 1;
+        this.index.Value = TileManager.s_instance.FindPreviousPlaceableIdx(
+            this.index.Value
+        );
     }
     public void SelectNextTile() {
         if (!CanManage()) return;
 
-        var placeableStartID = this.globalTileInfo.placeablesStartID;
-        var placeableEndID = this.globalTileInfo.placeablesEndID;
-        if (this.index.Value >= placeableEndID) this.index.Value = placeableStartID;
-        else this.index.Value += 1;
+        this.index.Value = TileManager.s_instance.FindNextPlaceableIdx(
+            this.index.Value
+        );
     }
 
     public void SelectTile(int tileId) {
         if (!CanManage()) return;
 
-        var placeableStartID = this.globalTileInfo.placeablesStartID;
-        var placeableEndID = this.globalTileInfo.placeablesEndID;
-        if (
-            tileId < placeableStartID ||
-            tileId > placeableEndID
-        ) {
-            //Debug.LogWarning($"not a tile that can be placed, id:{tileId}");
-            return;
-        }
-        else this.index.Value = tileId;
+        var tileEntry = TileManager.s_instance.entries[tileId];
+
+        if (tileEntry.placeable) this.index.Value = tileId;
     }
 
     public void PutTile() {
@@ -127,7 +117,7 @@ public class PlaceTile : NetworkBehaviour {
         var targetTilePos = (Vector2Int)this.grid.WorldToCell(mouseWorldPos);
         if (!CanPlaceTile(targetTilePos)) return;
 
-        var (success, originalTile) = chunkManager.chunkEditor.GetTile(
+        var (_, originalTile) = chunkManager.chunkEditor.GetTile(
             targetTilePos, this.isBackground.Value
         );
 
@@ -141,6 +131,8 @@ public class PlaceTile : NetworkBehaviour {
         }
 
         var newTileId = (byte)this.index.Value;
+        var TILE_MANAGER = TileManager.s_instance;
+        var newTileEntry = TILE_MANAGER.entries[newTileId];
 
         result = PlaceTileVerifier.CanSpendResourcesForTile(testInventory, newTileId);
         if (result is not InvResult.SUCCESS) {
@@ -148,17 +140,17 @@ public class PlaceTile : NetworkBehaviour {
             return;
         }
 
-        var onlyInBackground = GlobalTileInfo.s_instance.backgroundExclusiveTiles;
-        var onlyInForeground = GlobalTileInfo.s_instance.foregroundExclusiveTiles;
-        if (onlyInForeground.Contains(newTileId) && this.isBackground.Value) {
-            this.errorPrompt.ShouldShow(this.cannotPlaceInBackground);
-            return;
-        }
-        if (onlyInBackground.Contains(newTileId) && !this.isBackground.Value) {
-            this.errorPrompt.ShouldShow(this.cannotPlaceInForeground);
-            return;
-        }
+        var exclusivity = newTileEntry.exclusivity;
 
+        switch (exclusivity, this.isBackground.Value) {
+            case (TileExclusivity.ForegroundOnly, true):
+                this.errorPrompt.ShouldShow(this.cannotPlaceInBackground);
+                return;
+            case (TileExclusivity.BackgroundOnly, false):
+                this.errorPrompt.ShouldShow(this.cannotPlaceInForeground);
+                return;
+            default: break;
+        }
 
         chunkManager.chunkEditor.PutTile(
             targetTilePos,
@@ -181,14 +173,16 @@ public class PlaceTile : NetworkBehaviour {
             return;
         }
 
-        var emptyTileToPut = this.isBackground.Value
-                ? GlobalTileInfo.s_instance.backgroundEmptyID
-                : GlobalTileInfo.s_instance.foregroundEmptyID;
+        var TILE_MANAGER = TileManager.s_instance;
 
-        var (success, originalTile) = chunkManager.chunkEditor.GetTile(
+        var emptyTile = this.isBackground.Value
+            ? TILE_MANAGER.backgroundEmptyID
+            : TILE_MANAGER.foregroundEmptyID;
+
+        var (_, originalTile) = chunkManager.chunkEditor.GetTile(
             targetTilePos, this.isBackground.Value
         );
-        if (originalTile == emptyTileToPut) return;
+        if (originalTile == emptyTile) return;
 
         var testInventory = PlayerData.s_instance.inventory.Clone();
         var result = PlaceTileVerifier.CanObtainResourcesFromTile(
@@ -199,11 +193,8 @@ public class PlaceTile : NetworkBehaviour {
             return;
         }
 
-
-
-        chunkManager.chunkEditor.PutTile(
+        chunkManager.chunkEditor.EraseTile(
             targetTilePos,
-            emptyTileToPut,
             this.isBackground.Value,
             true
         );

@@ -4,34 +4,33 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 
 [CreateAssetMenu(fileName = "GlobalTileInfo", menuName = "Scriptable Objects/GlobalTileInfo")]
+[Obsolete("use TileManager instead")]
 public class GlobalTileInfo : ScriptableObject {
-    public List<TileBase> tiles = new(256);
-    public byte backgroundEmptyID;
-    public byte foregroundEmptyID;
+    [SerializeField] List<TileBase> tiles = new(256);
+    [SerializeField] byte backgroundEmptyID;
+    [SerializeField] byte foregroundEmptyID;
 
     [field: SerializeField]
-    public byte placeablesStartID {
-        get; private set;
+    byte placeablesStartID {
+        get; set;
     }
 
     [field: SerializeField]
-    public byte placeablesEndID {
-        get; private set;
+    byte placeablesEndID {
+        get; set;
     }
 
     [SerializeField] Dictionary<byte, String> tileNames = new();
 
-    [SerializeField] public Dictionary<int, TileBehaviour> tileBehaviours = new();
+    [SerializeField] Dictionary<int, TileBehaviour> tileBehaviours = new();
 
     [Space(10)]
-    public List<int> foregroundExclusiveTiles;
-    public List<int> backgroundExclusiveTiles;
+    [SerializeField] List<int> foregroundExclusiveTiles;
+    [SerializeField] List<int> backgroundExclusiveTiles;
 
-    public static GlobalTileInfo s_instance {
-        get; private set;
-    }
+    static GlobalTileInfo s_instance { get; set; }
 
-    public Sprite GetSpriteForTile(int tileId) {
+    Sprite GetSpriteForTile(int tileId) {
         var tile = this.tiles[tileId];
 
         return tile switch {

@@ -15,39 +15,42 @@ public class TileBehaviour : ScriptableObject {
 
 
     public static void PerformOnPlace(TileLocation location, byte tileToPut) {
-        var tileInfo = GlobalTileInfo.s_instance;
         if (!location.chunk.canPerformBehaviours) return;
-        if (tileInfo.tileBehaviours.ContainsKey(tileToPut)) {
-            tileInfo.tileBehaviours[tileToPut].OnPlaced(
-                location
-            );
+
+        var TILE_MANAGER = TileManager.s_instance;
+        var tileEntry = TILE_MANAGER.entries[tileToPut];
+
+        if (tileEntry.behaviour != null) {
+            tileEntry.behaviour.OnPlaced(location);
         }
     }
     public static void PerformOnDestroy(TileLocation location, byte tileToDestroy) {
-        var tileInfo = GlobalTileInfo.s_instance;
         if (!location.chunk.canPerformBehaviours) return;
-        if (tileInfo.tileBehaviours.ContainsKey(tileToDestroy)) {
-            tileInfo.tileBehaviours[tileToDestroy].OnDestroyed(
-                location
-            );
+
+        var TILE_MANAGER = TileManager.s_instance;
+        var tileEntry = TILE_MANAGER.entries[tileToDestroy];
+
+        if (tileEntry.behaviour != null) {
+            tileEntry.behaviour.OnDestroyed(location);
         }
     }
     public static void PerformOnRandomlyTick(TileLocation location, byte tileToTick) {
         if (!GameData.isServer) return;
-
-        var tileInfo = GlobalTileInfo.s_instance;
         if (!location.chunk.canPerformBehaviours) return;
-        if (tileInfo.tileBehaviours.ContainsKey(tileToTick)) {
-            tileInfo.tileBehaviours[tileToTick].OnRandomlyTick(
-                location
-            );
+
+        var TILE_MANAGER = TileManager.s_instance;
+        var tileEntry = TILE_MANAGER.entries[tileToTick];
+
+        if (tileEntry.behaviour != null) {
+            tileEntry.behaviour.OnRandomlyTick(location);
         }
     }
     public static void UpdateNeighbours(TileLocation location) {
         if (!GameData.isServer) return;
         if (!location.chunk.canPerformBehaviours) return;
 
-        var tileInfo = GlobalTileInfo.s_instance;
+
+        var TILE_MANAGER = TileManager.s_instance;
 
         var positions = new[]{
             Vector2Int.up, Vector2Int.down,
@@ -67,8 +70,10 @@ public class TileBehaviour : ScriptableObject {
             );
             if (!success) continue;
 
-            if (tileInfo.tileBehaviours.ContainsKey(neighbourTile)) {
-                tileInfo.tileBehaviours[neighbourTile].OnUpdated(
+            var neighbourEntry = TILE_MANAGER.GetEntry(neighbourTile);
+
+            if (neighbourEntry.behaviour != null) {
+                neighbourEntry.behaviour.OnUpdated(
                     neighbourLocation
                 );
             }

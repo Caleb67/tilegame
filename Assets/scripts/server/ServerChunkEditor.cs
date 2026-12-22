@@ -20,7 +20,7 @@ public class ServerChunkEditor : IChunkEditor {
         return (true, location);
     }
 
-    public bool PutTile(Vector2Int tilePos, byte tileId, bool isBackground, bool updateNeighbours = false) {
+    public bool PutTile(Vector2Int tilePos, byte tileId, bool isBackground, bool updateNeighbours = false, bool shouldBroadcast = true) {
         var (chunkPos, posInChunk) = ServerChunkManager.s_instance.CalculateChunkPos(tilePos);
         var (success, chunk) = ServerChunkManager.s_instance.GetChunk(chunkPos);
         if (!success) return false;
@@ -28,8 +28,18 @@ public class ServerChunkEditor : IChunkEditor {
         var location = new TileLocation(chunk, new(posInChunk), tilePos, isBackground);
         chunk.PutTile(location, tileId, isBackground, updateNeighbours);
 
-        GameData.s_allClientBoundRPCs.ChangeChunkRpc(chunk);
+        if (shouldBroadcast) {
+            GameData.s_allClientBoundRPCs.ChangeChunkRpc(chunk);
+        }
         return true;
+    }
+
+    public bool EraseTile(Vector2Int tilePos, bool isBackground, bool updateNeighbours = false) {
+        var emptyId = isBackground
+            ? TileManager.s_instance.backgroundEmptyID
+            : TileManager.s_instance.foregroundEmptyID;
+
+        return PutTile(tilePos, emptyId, isBackground, updateNeighbours);
     }
 
 }

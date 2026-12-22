@@ -40,12 +40,16 @@ public class ChunkRenderer : MonoBehaviour {
 
         var backgroundTiles = this.chunk.foregroundData
             .Select(
-                tileId => GlobalTileInfo.s_instance.tiles[tileId]
+                tileId => TileManager.s_instance
+                    .entries[tileId]
+                    .tile
             )
             .ToArray();
         var foregroundTiles = this.chunk.backgroundData
             .Select(
-                tileId => GlobalTileInfo.s_instance.tiles[tileId]
+                tileId => TileManager.s_instance
+                    .entries[tileId]
+                    .tile
             )
             .ToArray();
 

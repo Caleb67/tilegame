@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class SwimInWater : MonoBehaviour {
     [SerializeField] Grid grid;
-    [SerializeField] GlobalTileInfo globalTileInfo;
 
     [SerializeField] SpriteRenderer waterFoam;
     [SerializeField] PlayerController playerController;
@@ -60,7 +59,7 @@ public class SwimInWater : MonoBehaviour {
             return false;
         }
 
-        if (tile == this.globalTileInfo.backgroundEmptyID) {
+        if (tile == TileManager.s_instance.backgroundEmptyID) {
             return true;
         }
         else return false;
@@ -85,9 +84,9 @@ public class SwimInWater : MonoBehaviour {
             var worldPosition = this.grid.CellToWorld((Vector3Int)location.tilePositionInWorld);
             mask.transform.position = worldPosition;
             mask.transform.position += new Vector3(0.5f, 0.5f);
-            mask.sprite = this.globalTileInfo.GetSpriteForTile(this.maskShapeTileId);
+            mask.sprite = TileManager.s_instance.GetSpriteForTile(this.maskShapeTileId);
 
-            if (tile == this.globalTileInfo.backgroundEmptyID) {
+            if (tile == TileManager.s_instance.backgroundEmptyID) {
                 mask.gameObject.SetActive(false);
             }
             else mask.gameObject.SetActive(true);

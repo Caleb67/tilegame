@@ -5,36 +5,33 @@ using UnityEngine.UI;
 
 public class FillTileSelectionMenu : MonoBehaviour {
     [SerializeField] Transform tileListPanel;
-    [SerializeField] GlobalTileInfo globalTileInfo;
     [SerializeField] GlobalItemInfo globalItemInfo;
 
     [SerializeField] GameObject tileEntryPrefab;
 
     void Start() {
-        var tiles = this.globalTileInfo.tiles;
-        var validStartIdx = this.globalTileInfo.placeablesStartID;
-        var validEndIdx = this.globalTileInfo.placeablesEndID;
+        var TILE_MANAGER = TileManager.s_instance;
+        var tiles = TILE_MANAGER.entries;
+        //var validStartIdx = this.globalTileInfo.placeablesStartID;
+        //var validEndIdx = this.globalTileInfo.placeablesEndID;
 
-        foreach (var tile in tiles) {
-            if (tile == null) continue;
-
-            var tileId = tiles.IndexOf(tile);
-            if (tileId > validEndIdx || tileId < validStartIdx) {
+        foreach (var tileEntry in tiles) {
+            //if (tileEntry == null) continue;
+            if (!tileEntry.placeable) {
                 continue;
             }
 
+            var tileId = tiles.IndexOf(tileEntry);
 
-            var sprite = this.globalTileInfo.GetSpriteForTile(tileId);
-            var name = TileManager.s_instance
-                .entriesMap[(byte)tileId]
-                .name;
-            var tileEntry = Instantiate(this.tileEntryPrefab, this.tileListPanel);
+            var sprite = TILE_MANAGER.GetSpriteForTile(tileId);
+            var name = tileEntry.name;
+            var tileEntryDisplay = Instantiate(this.tileEntryPrefab, this.tileListPanel);
 
-            var image = tileEntry
+            var image = tileEntryDisplay
                     .GetComponentInChildren<TileEntryIcon>()
                     .GetComponent<Image>();
 
-            var tileEntryInfo = tileEntry.GetComponentInChildren<TileEntryName>();
+            var tileEntryInfo = tileEntryDisplay.GetComponentInChildren<TileEntryName>();
 
             var nameField = tileEntryInfo.GetComponent<TextMeshProUGUI>();
 

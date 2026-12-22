@@ -74,8 +74,6 @@ public class ServerboundRPCs : NetworkBehaviour {
             this.clientboundRPCs.SendPutTileFailRpc(invMetadata, invContents);
         }
 
-
-
         byte originalTile;
         (success, originalTile) = chunkManager.chunkEditor.GetTile(
             tilePosition, isBackground
@@ -97,17 +95,21 @@ public class ServerboundRPCs : NetworkBehaviour {
             return;
         }
 
-        var onlyInBackground = GlobalTileInfo.s_instance.backgroundExclusiveTiles;
-        var onlyInForeground = GlobalTileInfo.s_instance.foregroundExclusiveTiles;
-        if (onlyInForeground.Contains(tileId) && isBackground) {
-            Debug.LogWarning(BACKGROUND_WARNING);
-            this.clientboundRPCs.SendPutTileFailRpc(invMetadata, invContents);
-            return;
-        }
-        if (onlyInBackground.Contains(tileId) && !isBackground) {
-            Debug.LogWarning(FOREGROUND_WARNING);
-            this.clientboundRPCs.SendPutTileFailRpc(invMetadata, invContents);
-            return;
+        var TILE_MANAGER = TileManager.s_instance;
+        var newTileEntry = TILE_MANAGER.entries[tileId];
+
+        var exclusivity = newTileEntry.exclusivity;
+
+        switch (exclusivity, isBackground) {
+            case (TileExclusivity.ForegroundOnly, true):
+                Debug.LogWarning(BACKGROUND_WARNING);
+                this.clientboundRPCs.SendPutTileFailRpc(invMetadata, invContents);
+                return;
+            case (TileExclusivity.BackgroundOnly, false):
+                Debug.LogWarning(FOREGROUND_WARNING);
+                this.clientboundRPCs.SendPutTileFailRpc(invMetadata, invContents);
+                return;
+            default: break;
         }
 
         success = chunkManager.chunkEditor.PutTile(
@@ -122,6 +124,51 @@ public class ServerboundRPCs : NetworkBehaviour {
         }
         else this.allClientBoundRPCs.ChangeChunkRpc(chunk);
 
+        playerInventory.ReplaceWith(testInventory);
+    }
+
+    [Rpc(SendTo.Authority)]
+    public void EraseTileRpc(Vector2Int tilePosition, bool isBackground) {
+        Debug.Log("put a tile");
+        var chunkManager = ServerChunkManager.s_instance;
+
+        var clientId = this.OwnerClientId;
+        var playerInfo = ServerPlayersManager.s_instance.players[clientId];
+        var playerInventory = playerInfo.inventory;
+
+        var (invMetadata, invContents) = playerInventory.AsNetworkSerializable();
+
+        var (chunkPos, _) = chunkManager.CalculateChunkPos(tilePosition);
+        var (success, chunk) = chunkManager.GetChunk(chunkPos);
+        if (!success) {
+            Debug.LogWarning(CHUNK_WARNING);
+            this.clientboundRPCs.SendPutTileFailRpc(invMetadata, invContents);
+        }
+
+        byte originalTile;
+        (_, originalTile) = chunkManager.chunkEditor.GetTile(
+            tilePosition, isBackground
+        );
+
+        var testInventory = playerInventory.Clone();
+        var result = PlaceTileVerifier.CanObtainResourcesFromTile(
+            testInventory, originalTile
+        );
+        if (result is not InvResult.SUCCESS) {
+            Debug.LogWarning(GetInvWarning(result));
+            return;
+        }
+
+        success = chunkManager.chunkEditor.EraseTile(
+            tilePosition,
+            isBackground,
+            updateNeighbours: true
+        );
+        if (!success) {
+            Debug.Log("client chunks inconsistent with server? erase failed on server!");
+            this.clientboundRPCs.SendPutTileFailRpc(invMetadata, invContents);
+        }
+        else this.allClientBoundRPCs.ChangeChunkRpc(chunk);
 
         playerInventory.ReplaceWith(testInventory);
     }

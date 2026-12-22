@@ -1,7 +1,7 @@
 
 using System.Collections.Generic;
-using static System.Linq.Enumerable;
 using UnityEngine;
+using static System.Linq.Enumerable;
 
 public interface IChunkEditor {
     (bool success, TileLocation) GetTileLocation(Vector2Int tilePos, bool isBackground);
@@ -28,5 +28,7 @@ public interface IChunkEditor {
     }
 
     (bool success, byte tile) GetTile(Vector2Int tilePos, bool isBackground);
-    bool PutTile(Vector2Int tilePos, byte tileId, bool isBackground, bool updateNeighbours = false);
+    bool PutTile(Vector2Int tilePos, byte tileId, bool isBackground, bool updateNeighbours = false, bool shouldBroadcast = true);
+
+    bool EraseTile(Vector2Int tilePos, bool isBackground, bool updateNeighbours = false);
 }

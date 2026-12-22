@@ -16,7 +16,7 @@ MonoBehaviour:
   - name: AIR
     tile: {fileID: 0}
     exclusivity: 1
-    placeable: 1
+    placeable: 0
     behaviour: {fileID: 0}
     contents:
       items: []
@@ -440,3 +440,5 @@ MonoBehaviour:
         count: 1
       essence: 0
   maxEntries: 256
+  <backgroundEmptyID>k__BackingField: 32
+  <foregroundEmptyID>k__BackingField: 0

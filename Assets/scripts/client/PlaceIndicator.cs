@@ -34,7 +34,7 @@ public class PlaceIndicator : NetworkBehaviour {
         this.transform.position = this.cursor.cursorPosition.Value;
 
         this.tilePreview.sprite =
-            GlobalTileInfo.s_instance.GetSpriteForTile(this.cursor.index.Value);
+            TileManager.s_instance.GetSpriteForTile(this.cursor.index.Value);
     }
 
     void SetPreviewIndicator() {

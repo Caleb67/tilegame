@@ -69,14 +69,6 @@ public class PlaceTileVerifier : MonoBehaviour {
     }
 
     public static bool IsValidForPlacement(byte tileId) {
-        var placeableStartID = GlobalTileInfo.s_instance.placeablesStartID;
-        var placeableEndID = GlobalTileInfo.s_instance.placeablesEndID;
-        if (
-            tileId < placeableStartID ||
-            tileId > placeableEndID
-        ) {
-            return false;
-        }
-        return true;
+        return TileManager.s_instance.entries[tileId].placeable;
     }
 }
