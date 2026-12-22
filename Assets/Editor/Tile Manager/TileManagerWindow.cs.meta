@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c835ddffaefd4c344ba4773ded4b4034
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - m_ViewDataDictionary: {instanceID: 0}
+  - visualTreeAsset: {fileID: 9197481963319205126, guid: 1669791f67b3a9f468dfe4f8972d1dff, type: 3}
+  - tileEntryAsset: {fileID: 9197481963319205126, guid: a2f06ba0a1b1d2640a0704f2052d4b72, type: 3}
+  - tileManager: {fileID: 11400000, guid: c9357bf4365afcf46b6ee0ac114fd123, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,29 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Editor/Tile%20Manager/TileManagerWindow.uss?fileID=7433441132597879392&amp;guid=7ec5ecc09ce17c94b9e78b05d1167ddd&amp;type=3#TileManagerWindow"/>
+    <ui:TwoPaneSplitView fixed-pane-initial-dimension="600" orientation="Horizontal" fixed-pane-index="0" style="background-color: rgb(32, 32, 32);">
+        <ui:VisualElement name="tilelist" style="flex-grow: 1; position: relative; left: auto; top: auto; right: auto; align-self: flex-start; height: 100%; flex-wrap: wrap; flex-direction: row; align-items: stretch; justify-content: flex-start; align-content: flex-start;">
+            <ui:ScrollView horizontal-scroller-visibility="Hidden" mode="Vertical" name="tileview" style="align-self: auto; justify-content: flex-start; flex-grow: 1;">
+                <ui:VisualElement name="content" style="align-items: flex-start; flex-direction: row; flex-wrap: wrap;"/>
+            </ui:ScrollView>
+        </ui:VisualElement>
+        <ui:VisualElement name="tileinspector" style="flex-grow: 0; align-self: flex-start; height: 100%; width: 30%; background-color: rgb(43, 43, 43); padding-top: 4px; padding-right: 4px; padding-bottom: 4px; padding-left: 4px;">
+            <ui:VisualElement name="contents" style="flex-grow: 1; height: 80%;">
+                <ui:TextField label="" placeholder-text="Tile Name..." name="tilename" hide-placeholder-on-focus="false" multiline="false" is-delayed="true" style="color: rgb(255, 255, 255); -unity-text-align: upper-center; margin-top: 8px; margin-right: 4px; margin-bottom: 8px; margin-left: 4px; font-size: 20px;"/>
+                <uie:ObjectField type="UnityEngine.Tilemaps.TileBase, UnityEngine.TilemapModule" label="Tile Asset" name="tileasset" style="color: rgb(255, 255, 255);"/>
+                <ui:IntegerField label="Tile ID" value="0" name="tileindex" support-expressions="false" is-delayed="true"/>
+                <ui:EnumField label="Placement" value="None" type="TileExclusivity, Assembly-CSharp" name="tileexclusivity" style="margin-top: 10px;"/>
+                <ui:Toggle label="Placeable" name="placeable" value="true"/>
+                <uie:ObjectField name="behaviour" label="Behaviour" type="TileBehaviour, Assembly-CSharp" style="margin-top: 10px;"/>
+                <uie:PropertyField name="contents" style="margin-top: 10px;"/>
+            </ui:VisualElement>
+            <ui:GroupBox name="controls" style="height: 10%; background-color: rgb(34, 34, 34); flex-direction: row; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 4px; margin-right: 4px; margin-bottom: 4px; margin-left: 4px; justify-content: center; align-content: flex-start; align-self: stretch; width: 135px;">
+                <ui:VisualElement name="remove" class="remove">
+                    <ui:Image source="project://database/Assets/sprites/minus.png?fileID=21300000&amp;guid=326ccef646a5bca4e93241a66e76c204&amp;type=3#minus" scale-mode="ScaleToFit" style="flex-grow: 1; padding-bottom: 0%; margin-top: 8px; margin-right: 8px; margin-bottom: 8px; margin-left: 8px;"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="add" class="add">
+                    <ui:Image source="project://database/Assets/sprites/plus.png?fileID=21300000&amp;guid=5f4634f188b51d54584c975662b664b0&amp;type=3#plus" scale-mode="ScaleToFit" style="flex-grow: 1; padding-bottom: 0%; margin-top: 8px; margin-right: 8px; margin-bottom: 8px; margin-left: 8px;"/>
+                </ui:VisualElement>
+            </ui:GroupBox>
+        </ui:VisualElement>
+    </ui:TwoPaneSplitView>
+</ui:UXML>

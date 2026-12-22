@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Editor/Tile%20Manager/TileManagerWindow.uss?fileID=7433441132597879392&amp;guid=7ec5ecc09ce17c94b9e78b05d1167ddd&amp;type=3#TileManagerWindow"/>
+    <ui:VisualElement name="tileentry" focusable="false" class="tile-entry tile-entry--selected">
+        <ui:Image source="" name="icon" picking-mode="Ignore" style="align-self: center; align-content: flex-start; justify-content: flex-start; align-items: stretch; width: 60px; height: 60px;"/>
+        <ui:Label text="STONE BRICKS" name="name" picking-mode="Ignore" style="left: auto; top: auto; bottom: auto; align-self: center; align-content: flex-start; color: rgb(255, 255, 255); -unity-font-style: bold; font-size: 10px; width: 73px; -unity-text-align: upper-center; white-space: pre-wrap; justify-content: flex-start; height: 21px; margin-top: 6px;"/>
+    </ui:VisualElement>
+</ui:UXML>

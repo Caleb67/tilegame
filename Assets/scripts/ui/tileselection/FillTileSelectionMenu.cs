@@ -1,14 +1,13 @@
 
-using UnityEngine;
 using TMPro;
+using UnityEngine;
 using UnityEngine.UI;
 
-public class FillTileSelectionMenu : MonoBehaviour
-{
+public class FillTileSelectionMenu : MonoBehaviour {
     [SerializeField] Transform tileListPanel;
     [SerializeField] GlobalTileInfo globalTileInfo;
     [SerializeField] GlobalItemInfo globalItemInfo;
-    
+
     [SerializeField] GameObject tileEntryPrefab;
 
     void Start() {
@@ -24,19 +23,21 @@ public class FillTileSelectionMenu : MonoBehaviour
                 continue;
             }
 
-            
+
             var sprite = this.globalTileInfo.GetSpriteForTile(tileId);
-            var name = this.globalTileInfo.tileNames[(byte)tileId];
+            var name = TileManager.s_instance
+                .entriesMap[(byte)tileId]
+                .name;
             var tileEntry = Instantiate(this.tileEntryPrefab, this.tileListPanel);
-            
+
             var image = tileEntry
                     .GetComponentInChildren<TileEntryIcon>()
                     .GetComponent<Image>();
 
             var tileEntryInfo = tileEntry.GetComponentInChildren<TileEntryName>();
-            
+
             var nameField = tileEntryInfo.GetComponent<TextMeshProUGUI>();
-            
+
             tileEntryInfo.tileId = (byte)tileId;
             image.sprite = sprite;
             nameField.text = name.ToUpper();

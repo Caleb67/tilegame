@@ -243,7 +243,7 @@ MonoBehaviour:
         count: 2
       - id: 0
         count: 1
-      essence: 0
+      essence: 1
   - key: 34
     value:
       items:

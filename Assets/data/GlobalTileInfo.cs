@@ -19,7 +19,7 @@ public class GlobalTileInfo : ScriptableObject {
         get; private set;
     }
 
-    [SerializeField] public Dictionary<byte, String> tileNames = new();
+    [SerializeField] Dictionary<byte, String> tileNames = new();
 
     [SerializeField] public Dictionary<int, TileBehaviour> tileBehaviours = new();
 
@@ -33,7 +33,7 @@ public class GlobalTileInfo : ScriptableObject {
 
     public Sprite GetSpriteForTile(int tileId) {
         var tile = this.tiles[tileId];
-        
+
         return tile switch {
             Tile t => t.sprite,
             AnimatedTile t => t.m_AnimatedSprites[0],
