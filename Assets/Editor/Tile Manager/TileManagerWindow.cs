@@ -13,8 +13,8 @@ public class TileManagerWindow : EditorWindow {
 
     [MenuItem("Tile Game/Tile Manager")]
     public static void ShowWindow() {
-        TileManagerWindow wnd = GetWindow<TileManagerWindow>();
-        wnd.titleContent = new GUIContent("Tile Manager");
+        TileManagerWindow window = GetWindow<TileManagerWindow>();
+        window.titleContent = new GUIContent("Tile Manager");
     }
 
     [SerializeField]
@@ -100,7 +100,7 @@ public class TileManagerWindow : EditorWindow {
         FocusTileEntry(entryDisplay);
         RefreshTileInspector();
 
-        Debug.Log($"selected entry {idx}");
+        //Debug.Log($"selected entry {idx}");
     }
     void FocusTileEntry(VisualElement entry) {
         this.lastSelected?.EnableInClassList(TILE_SELECT_CLASS, false);
@@ -216,6 +216,7 @@ public class TileManagerWindow : EditorWindow {
         );
 
         // note: skipping contents field, is PropertyField
+        // note: skipping tintstrength field, is PropertyField
 
     }
     void RefreshTileInspector() {
@@ -243,9 +244,14 @@ public class TileManagerWindow : EditorWindow {
         behaviourField.SetValueWithoutNotify(entry.behaviour);
 
         var serializedEntry = GetSerializedCurrentEntry();
+
         var serializedItemContents = serializedEntry.FindPropertyRelativeOrFail("contents");
         var contentsField = this.tileInspector.Q<PropertyField>("contents");
         contentsField.BindProperty(serializedItemContents);
+
+        var serializedTintStrength = serializedEntry.FindPropertyRelativeOrFail("tintStrength");
+        var tintStrengthField = this.tileInspector.Q<PropertyField>("tintstrength");
+        tintStrengthField.BindProperty(serializedTintStrength);
     }
 
     SerializedProperty GetSerializedCurrentEntry() {

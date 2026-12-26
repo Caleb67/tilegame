@@ -29,6 +29,9 @@ public class Chunk : INetworkSerializable {
     [NonSerialized]
     public bool canPerformBehaviours;
 
+    [NonSerialized]
+    public Color32 tintColor = Color.white;
+
     public Chunk() {
         this.position = new(0, 0);
         this.isDirty = false;
@@ -142,6 +145,7 @@ public class Chunk : INetworkSerializable {
         serializer.SerializeValue(ref this.position);
         serializer.SerializeValue(ref this.backgroundData);
         serializer.SerializeValue(ref this.foregroundData);
+        serializer.SerializeValue(ref this.tintColor);
     }
 
     public override int GetHashCode() {

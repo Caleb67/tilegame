@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 59a924ebb55844246b70f57a16a5cd74
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - m_ViewDataDictionary: {instanceID: 0}
+  - visualTreeAsset: {fileID: 9197481963319205126, guid: fa4545a5c357ed04fba0324e3bf586b1, type: 3}
+  - biomeManager: {fileID: 11400000, guid: bce559781616c4645998a8ea560ce230, type: 2}
+  - terrainManager: {fileID: 11400000, guid: b2db188805d3de84692e8fd1d93051a8, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

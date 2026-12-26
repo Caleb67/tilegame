@@ -1177,6 +1177,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1500823298}
     - target: {fileID: 8552045766698878309, guid: f072e3e1359ae8947b0766fd07375048, type: 3}
+      propertyPath: terrainManager
+      value: 
+      objectReference: {fileID: 11400000, guid: b2db188805d3de84692e8fd1d93051a8, type: 2}
+    - target: {fileID: 8552045766698878309, guid: f072e3e1359ae8947b0766fd07375048, type: 3}
       propertyPath: fixedStructures.Array.size
       value: 4
       objectReference: {fileID: 0}

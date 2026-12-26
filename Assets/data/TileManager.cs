@@ -13,6 +13,8 @@ public class TileManager : ScriptableObject {
     public record TileEntry {
         public String name;
         public TileBase tile;
+        [Range(0f, 1f)]
+        public float tintStrength;
         public TileExclusivity exclusivity;
         public bool placeable;
         public TileBehaviour behaviour;

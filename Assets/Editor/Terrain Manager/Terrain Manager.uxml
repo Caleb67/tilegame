@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:TwoPaneSplitView fixed-pane-initial-dimension="600" style="flex-direction: row; justify-content: flex-start; align-items: stretch; align-content: flex-start; background-color: rgb(32, 32, 32);">
+        <ui:VisualElement name="preview" style="flex-grow: 1;">
+            <ui:Image source="project://database/Assets/sprites/icon.png?fileID=2800000&amp;guid=ded7f5b6e6849624d8693281ef08f57a&amp;type=3#icon" scale-mode="ScaleToFit" name="display" style="height: auto; width: auto; flex-grow: 1;"/>
+        </ui:VisualElement>
+        <ui:ScrollView name="terraininspector" style="width: 100%; background-color: rgb(43, 43, 43);">
+            <ui:VisualElement name="content" style="flex-grow: 1; width: 100%; flex-shrink: 1; height: 100%;">
+                <ui:UnsignedIntegerField label="seed" value="0" name="seed" is-delayed="true" style="margin-top: 8px;"/>
+                <uie:PropertyField name="noise" style="margin-top: 10px; margin-right: 2px; margin-bottom: 2px; margin-left: 2px;"/>
+                <uie:PropertyField name="variants"/>
+                <uie:PropertyField name="sealevel" style="margin-top: 10px; margin-right: 2px; margin-bottom: 2px; margin-left: 2px;"/>
+            </ui:VisualElement>
+        </ui:ScrollView>
+    </ui:TwoPaneSplitView>
+</ui:UXML>

@@ -33,7 +33,7 @@ public class SaveSelection : MonoBehaviour {
         this.playerData.metaSavePath = saveInfo.metaSavePath;
         this.playerData.chunksSavePath = saveInfo.chunksSavePath;
         this.playerData.saveName = saveInfo.saveName;
-        this.playerData.saveSeed = saveInfo.saveSeed;
+        this.playerData.saveSeed = (uint)saveInfo.saveSeed;
         this.playerData.isSandboxMode = saveInfo.isSandboxMode;
 
         SceneManager.LoadScene(WORLD_SCENE_ID);

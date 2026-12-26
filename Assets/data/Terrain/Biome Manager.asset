@@ -1,0 +1,145 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d4c7f524bd1ed74382285e6ef3f8a1d, type: 3}
+  m_Name: Biome Manager
+  m_EditorClassIdentifier: Assembly-CSharp::BiomeManager
+  biomesByVariants:
+  - biomes:
+    - color: {r: 0.740566, g: 0.9767214, b: 1, a: 1}
+      appliesTint: 0
+      temperature: 0
+      humidity: 0.2
+      options:
+      - chunkPrefab: {fileID: 8725344452250469827, guid: dbda1cfc547a02147b691d9bee602d64, type: 3}
+        noiseThreshold: 0
+      name: 'Peak '
+    - color: {r: 0.62411004, g: 0.7002827, b: 0.7075472, a: 1}
+      appliesTint: 0
+      temperature: 0.127
+      humidity: 0.536
+      options:
+      - chunkPrefab: {fileID: 8725344452250469827, guid: 209d9032abe507e4db5fc5ab109e3614, type: 3}
+        noiseThreshold: 0.492
+      - chunkPrefab: {fileID: 8725344452250469827, guid: d7a227b4325c82b4ebaf996bbcc269a3, type: 3}
+        noiseThreshold: 0
+      name: Slope
+    variantId: 0
+  - biomes:
+    - color: {r: 0.28702384, g: 0.4716981, b: 0.42038596, a: 1}
+      appliesTint: 1
+      temperature: 0.269
+      humidity: 0.593
+      options:
+      - chunkPrefab: {fileID: 8725344452250469827, guid: 8a79dc30ba710684d921ea141b7ac0c7, type: 3}
+        noiseThreshold: 0.632
+      - chunkPrefab: {fileID: 8725344452250469827, guid: 782ef1647283ab842bd37ecebed92a9f, type: 3}
+        noiseThreshold: 0
+      name: Taiga
+    - color: {r: 0.630785, g: 0.764151, b: 0.7014573, a: 1}
+      appliesTint: 1
+      temperature: 0.454
+      humidity: 0.299
+      options:
+      - chunkPrefab: {fileID: 8725344452250469827, guid: 782ef1647283ab842bd37ecebed92a9f, type: 3}
+        noiseThreshold: 0.733
+      - chunkPrefab: {fileID: 8725344452250469827, guid: 8a79dc30ba710684d921ea141b7ac0c7, type: 3}
+        noiseThreshold: 0.547
+      - chunkPrefab: {fileID: 8725344452250469827, guid: 209d9032abe507e4db5fc5ab109e3614, type: 3}
+        noiseThreshold: 0
+      name: Sparselands
+    - color: {r: 0.6037736, g: 0.6009256, b: 0.6009256, a: 1}
+      appliesTint: 1
+      temperature: 0
+      humidity: 0
+      options:
+      - chunkPrefab: {fileID: 8725344452250469827, guid: d7a227b4325c82b4ebaf996bbcc269a3, type: 3}
+        noiseThreshold: 0
+      name: Sheer
+    variantId: 1
+  - biomes:
+    - color: {r: 0.5690637, g: 0.8679245, b: 0.6089119, a: 1}
+      appliesTint: 0
+      temperature: 0.425
+      humidity: 1
+      options:
+      - chunkPrefab: {fileID: 8725344452250469827, guid: cdcf084a94164284abe6e6580bcfcedd, type: 3}
+        noiseThreshold: 0.829
+      - chunkPrefab: {fileID: 8725344452250469827, guid: ef34cb57fc76df54d83bc241a1cd53b7, type: 3}
+        noiseThreshold: 0.752
+      - chunkPrefab: {fileID: 8725344452250469827, guid: 2e52c93adf9ec4b48b4c840897417859, type: 3}
+        noiseThreshold: 0.597
+      - chunkPrefab: {fileID: 8725344452250469827, guid: 09c5bd52935492e4e9e2ffe08f9f708c, type: 3}
+        noiseThreshold: 0
+      name: Hills
+    - color: {r: 0.13812746, g: 0.3018868, b: 0.13982941, a: 1}
+      appliesTint: 1
+      temperature: 0.792
+      humidity: 0.039
+      options:
+      - chunkPrefab: {fileID: 8725344452250469827, guid: 2e52c93adf9ec4b48b4c840897417859, type: 3}
+        noiseThreshold: 0
+      name: Forest
+    - color: {r: 0.21960784, g: 0.6784314, b: 0.30359152, a: 1}
+      appliesTint: 0
+      temperature: 0.473
+      humidity: 0.488
+      options:
+      - chunkPrefab: {fileID: 8725344452250469827, guid: 2e52c93adf9ec4b48b4c840897417859, type: 3}
+        noiseThreshold: 0
+      name: Plains
+    - color: {r: 0.5566038, g: 0.375445, b: 0.45856494, a: 1}
+      appliesTint: 0
+      temperature: 0.618
+      humidity: 0.092
+      options:
+      - chunkPrefab: {fileID: 8725344452250469827, guid: 8a79dc30ba710684d921ea141b7ac0c7, type: 3}
+        noiseThreshold: 0.717
+      - chunkPrefab: {fileID: 8725344452250469827, guid: 782ef1647283ab842bd37ecebed92a9f, type: 3}
+        noiseThreshold: 0
+      name: Valley
+    variantId: 2
+  - biomes:
+    - color: {r: 0.5566038, g: 0.375445, b: 0.45856494, a: 1}
+      appliesTint: 0
+      temperature: 0.618
+      humidity: 0.092
+      options:
+      - chunkPrefab: {fileID: 8725344452250469827, guid: 49a45a278428ad846bd8418d4da0c00a, type: 3}
+        noiseThreshold: 0
+      name: Test 4
+    - color: {r: 0.22107512, g: 0.54203, b: 0.6792453, a: 1}
+      appliesTint: 0
+      temperature: 0.473
+      humidity: 0.488
+      options:
+      - chunkPrefab: {fileID: 8725344452250469827, guid: 49a45a278428ad846bd8418d4da0c00a, type: 3}
+        noiseThreshold: 0
+      name: Test 3
+    variantId: 3
+  - biomes:
+    - color: {r: 0.764151, g: 0.7127819, b: 0.14057496, a: 1}
+      appliesTint: 0
+      temperature: 0.792
+      humidity: 0.039
+      options:
+      - chunkPrefab: {fileID: 7184265725398044658, guid: 1bbf9c7615c1d0a4f9a3bf29746fc512, type: 3}
+        noiseThreshold: 0
+      name: Test 2
+    - color: {r: 0.5690637, g: 0.8679245, b: 0.6089119, a: 1}
+      appliesTint: 0
+      temperature: 0.425
+      humidity: 1
+      options:
+      - chunkPrefab: {fileID: 7184265725398044658, guid: 1bbf9c7615c1d0a4f9a3bf29746fc512, type: 3}
+        noiseThreshold: 0
+      name: Test 1
+    variantId: 4

@@ -11,7 +11,7 @@ public class PlayerData : ScriptableObject {
     public String saveName = "dev_save";
     public String metaSavePath = "dev_save.meta.json";
     public String chunksSavePath = "dev_save.chunks.json";
-    public int saveSeed = 10;
+    public uint saveSeed = 10;
     public bool isSandboxMode;
 
     [field: Space(10)]

@@ -16,16 +16,28 @@ MonoBehaviour:
   saveName: TEST
   metaSavePath: C:/Users/progr/AppData/LocalLow/Colicamer/TileGame\saves\TEST.meta.json
   chunksSavePath: C:/Users/progr/AppData/LocalLow/Colicamer/TileGame\saves\TEST.chunks.json
-  saveSeed: 2
+  saveSeed: 0
   isSandboxMode: 0
   <inventory>k__BackingField:
     <capacityUnits>k__BackingField: 1024
-    <occupiedUnits>k__BackingField: 144
+    <occupiedUnits>k__BackingField: 1024
     contents:
-    - id: 0
-      count: 64
+    - id: 2
+      count: 93
     - id: 5
-      count: 16
+      count: 320
+    - id: 3
+      count: 95
+    - id: 1
+      count: 142
+    - id: 4
+      count: 27
+    - id: 10
+      count: 120
+    - id: 12
+      count: 1
+    - id: 0
+      count: 42
   myPlayer:
     playerPositon: {x: 0, y: 0}
     playerName: 

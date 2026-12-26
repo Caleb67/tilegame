@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:TwoPaneSplitView fixed-pane-initial-dimension="300" style="flex-direction: row; justify-content: flex-start; align-items: stretch; align-content: flex-start; background-color: rgb(32, 32, 32);">
+        <ui:VisualElement name="biomeinspector" style="flex-grow: 1;">
+            <ui:ScrollView name="inspector" style="flex-grow: 1;">
+                <ui:VisualElement name="content" style="flex-grow: 1;">
+                    <uie:PropertyField data-source-type="BiomeDefinition, Assembly-CSharp" name="biomefield"/>
+                </ui:VisualElement>
+            </ui:ScrollView>
+            <ui:VisualElement name="preview" style="flex-grow: 1;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="biomelist" style="flex-grow: 1; align-items: stretch; justify-content: flex-start; align-self: auto;">
+            <ui:VisualElement name="preview" style="flex-grow: 0; justify-content: center; max-height: 50%; align-content: flex-start; align-items: center; height: 249px; aspect-ratio: 1;">
+                <ClimateDisplay padding="45" xAxisLabel="testing?" yAxisLabel="b" x-axis-label="a" y-axis-label="b" name="chart" image-resolution="128" style="flex-grow: 1; aspect-ratio: 1; flex-shrink: 1; width: auto; max-width: 100%;">
+                    <ui:Label text="0" name="origin" style="position: absolute; color: rgb(255, 255, 255); font-size: 10px; -unity-text-align: upper-center; -unity-font-style: bold; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; top: 35px; left: 35px;"/>
+                    <ui:Image name="display" style="position: absolute; top: 45px; left: 45px; bottom: 45px; right: 45px; background-color: rgb(56, 56, 56); aspect-ratio: 1;"/>
+                    <ui:Label text="Temperature" name="xlabel" style="-unity-text-align: upper-center; color: rgb(255, 255, 255); -unity-font-style: bold; width: 100px; position: relative; margin-top: 2px; margin-right: auto; margin-bottom: 4px; margin-left: auto; align-self: center; top: 20px;"/>
+                    <ui:Label text="Humidity" name="ylabel" style="-unity-text-align: upper-center; color: rgb(255, 255, 255); -unity-font-style: bold; rotate: -90deg; transform-origin: center; width: 100px; margin-top: auto; margin-bottom: auto; left: -25px; translate: 0 -100%;"/>
+                    <ui:Label text="1" name="xend" style="position: absolute; color: rgb(255, 255, 255); font-size: 10px; -unity-text-align: upper-center; -unity-font-style: bold; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; top: 35px; left: auto; right: 35px;"/>
+                    <ui:Label text="1" name="yend" style="position: absolute; color: rgb(255, 255, 255); font-size: 10px; -unity-text-align: upper-center; -unity-font-style: bold; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; top: auto; left: 35px; right: auto; bottom: 35px;"/>
+                </ClimateDisplay>
+            </ui:VisualElement>
+            <ui:TreeView name="content" reorderable="true" show-alternating-row-backgrounds="ContentOnly"/>
+        </ui:VisualElement>
+    </ui:TwoPaneSplitView>
+</ui:UXML>

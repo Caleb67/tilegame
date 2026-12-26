@@ -12,6 +12,9 @@ public class ChunkRenderer : MonoBehaviour {
     public bool isDirty { get; private set; } = true;
     public void MarkDirty() { this.isDirty = true; }
 
+    public const string FOREGROUND_IDS = "_ForegroundIds";
+    public const string BACKGROUND_IDS = "_BackgroundIds";
+
     public static ChunkRenderer Create(ChunkRenderer basePrefab, Chunk chunk) {
         var clientChunkManager = ClientChunkManager.s_instance;
         var chunkGrid = clientChunkManager.chunkGrid;
@@ -40,20 +43,49 @@ public class ChunkRenderer : MonoBehaviour {
 
         var backgroundTiles = this.chunk.foregroundData
             .Select(
-                tileId => TileManager.s_instance
-                    .entries[tileId]
-                    .tile
+                (tileId, idx) => {
+                    var entry = TileManager.s_instance
+                        .entries[tileId];
+
+                    int x = idx % Chunk.CHUNK_SIZE;
+                    int y = idx / Chunk.CHUNK_SIZE;
+                    return new TileChangeData() {
+                        position = new(x, y),
+                        tile = entry.tile,
+                        color = Color.Lerp(
+                            Color.white,
+                            this.chunk.tintColor,
+                            entry.tintStrength
+                        ),
+                        transform = Matrix4x4.identity
+                    };
+                }
             )
             .ToArray();
         var foregroundTiles = this.chunk.backgroundData
             .Select(
-                tileId => TileManager.s_instance
-                    .entries[tileId]
-                    .tile
+                (tileId, idx) => {
+                    var entry = TileManager.s_instance
+                        .entries[tileId];
+
+                    int x = idx % Chunk.CHUNK_SIZE;
+                    int y = idx / Chunk.CHUNK_SIZE;
+                    return new TileChangeData() {
+                        position = new(x, y),
+                        tile = entry.tile,
+                        color = Color.Lerp(
+                            Color.white,
+                            this.chunk.tintColor,
+                            entry.tintStrength
+                        ),
+                        transform = Matrix4x4.identity
+                    };
+                }
             )
             .ToArray();
 
-        this.foregroundTiles.SetTilesBlock(bounds, backgroundTiles);
-        this.backgroundTiles.SetTilesBlock(bounds, foregroundTiles);
+        this.foregroundTiles.SetTiles(backgroundTiles, true);
+
+        this.backgroundTiles.SetTiles(foregroundTiles, true);
     }
 }

@@ -10,6 +10,7 @@
             <ui:VisualElement name="contents" style="flex-grow: 1; height: 80%;">
                 <ui:TextField label="" placeholder-text="Tile Name..." name="tilename" hide-placeholder-on-focus="false" multiline="false" is-delayed="true" style="color: rgb(255, 255, 255); -unity-text-align: upper-center; margin-top: 8px; margin-right: 4px; margin-bottom: 8px; margin-left: 4px; font-size: 20px;"/>
                 <uie:ObjectField type="UnityEngine.Tilemaps.TileBase, UnityEngine.TilemapModule" label="Tile Asset" name="tileasset" style="color: rgb(255, 255, 255);"/>
+                <uie:PropertyField name="tintstrength" style="margin-top: 2px; margin-bottom: 10px;"/>
                 <ui:IntegerField label="Tile ID" value="0" name="tileindex" support-expressions="false" is-delayed="true"/>
                 <ui:EnumField label="Placement" value="None" type="TileExclusivity, Assembly-CSharp" name="tileexclusivity" style="margin-top: 10px;"/>
                 <ui:Toggle label="Placeable" name="placeable" value="true"/>

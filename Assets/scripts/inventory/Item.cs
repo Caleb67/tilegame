@@ -6,6 +6,7 @@ using Unity.Netcode;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEditor.UIElements;
+using UnityEngine;
 using UnityEngine.UIElements;
 [Serializable]
 public struct Item : INetworkSerializable {
@@ -31,8 +32,7 @@ public class ItemPropertyDrawer : PropertyDrawer {
         var root = new VisualElement();
 
         var allItems = GetItems();
-        var selectedItem = allItems[id.intValue];
-
+        var selectedItem = TryGet(id.intValue);
 
         var idDisplay = new Label(
             string.Format(ACTUAL_ID_LABEL, id.intValue)
@@ -56,6 +56,15 @@ public class ItemPropertyDrawer : PropertyDrawer {
         root.Add(countField);
 
         return root;
+    }
+
+    string TryGet(int itemId) {
+        var allItems = GetItems();
+        if (allItems.Count > itemId) {
+            Debug.LogError($"item id {itemId} does not exist, resorting to highest id");
+            return allItems.Last();
+        }
+        else return allItems[itemId];
     }
 
     List<string> GetItems() {

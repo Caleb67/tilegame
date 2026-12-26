@@ -37,7 +37,7 @@ public class SaveState : MonoBehaviour {
         var data = LevelData.LoadInfoFromFileSync(this.playerData.saveName);
 
         data.saveName = this.playerData.saveName;
-        data.saveSeed = this.playerData.saveSeed;
+        data.saveSeed = (int)this.playerData.saveSeed;
         data.isSandboxMode = this.playerData.isSandboxMode;
         data.players = ServerPlayersManager.s_instance.GetPlayersToSave();
 
